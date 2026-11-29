@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261129123035">
+<meta name="build" content="20261129155820">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -669,8 +669,8 @@ canvas.dxpicking { cursor: crosshair; touch-action: none; }
 .duxwin .dxbr { display: inline-flex; align-items: center; gap: 6px; }
 .duxwin .dxbr input { width: 34px; height: 24px; padding: 0; border: 1px solid var(--line); background: none; }
 .duxwin .fhead .dxhq, .pokwin .fhead .dxhq { margin-left: auto; padding: 1px 7px; font-size: 12px; } .duxwin .fhead .dxhq + [data-close], .pokwin .fhead .dxhq + [data-close] { margin-left: 4px; }
-.duxwin .dxsp { flex: 1; }
-.duxwin #dxname { flex: 1; min-width: 0; }
+.duxwin .dxopts { flex-wrap: wrap; }
+  .duxwin #dxname { flex: 1 1 130px; min-width: 110px; }
 .modal .body { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
 .card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 0 0 8px; font-weight: 600; }
@@ -2179,7 +2179,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
     <div class="dximph" id="dxcolh" hidden>Colors of program: change one and see it at once.</div>
     <div class="dxlist dxcols" id="dxcols" hidden></div>
     <div class="dxlist dxobjs" id="dxobjs"></div>
-    <div class="ldrow dxopts"><label class="chk"><input type="checkbox" id="dxlive" checked>Live</label><button id="dxapply" title="Apply colors to program now">Apply</button><button id="dxorig" title="Hold: program in its own colors, without dux">Original</button><button id="dxopen" title="Open a .dux file">Open dux</button><button id="dxadd" title="Add a .dux file after loaded one">Add dux</button><input type="file" id="dxfile" accept=".dux,.txt" hidden><span class="dxsp"></span><input id="dxname" value="game" spellcheck="false" autocomplete="off" aria-label="Name"><button id="dxsave" title="Download the .dux">Save .dux</button></div>
+    <div class="ldrow dxopts"><label class="chk"><input type="checkbox" id="dxlive" checked>Live</label><button id="dxapply" title="Apply colors to program now">Apply</button><button id="dxorig" title="Hold: program in its own colors, without dux">Original</button><button id="dxopen" title="Open a .dux file">Open</button><button id="dxadd" title="Add a .dux file after loaded one">Add</button><input type="file" id="dxfile" accept=".dux,.txt" hidden><input id="dxname" value="game" spellcheck="false" autocomplete="off" aria-label="Name"><button id="dxsave" title="Download the .dux">Save</button></div>
     <details class="dxadv"><summary>All routines</summary>
       <div class="ldrow dxopts"><label class="dxreachl" title="How far, in bytes, around writing instructions routine reaches: colors are set by instructions before them"><span>Reach</span><input id="dxreach" type="number" min="4" max="256" value="24"><span class="dxdim">bytes</span></label></div>
       <div class="dxlist" id="dxlist"></div>
