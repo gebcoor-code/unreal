@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261129155820">
+<meta name="build" content="20261129162756">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -669,8 +669,10 @@ canvas.dxpicking { cursor: crosshair; touch-action: none; }
 .duxwin .dxbr { display: inline-flex; align-items: center; gap: 6px; }
 .duxwin .dxbr input { width: 34px; height: 24px; padding: 0; border: 1px solid var(--line); background: none; }
 .duxwin .fhead .dxhq, .pokwin .fhead .dxhq { margin-left: auto; padding: 1px 7px; font-size: 12px; } .duxwin .fhead .dxhq + [data-close], .pokwin .fhead .dxhq + [data-close] { margin-left: 4px; }
-.duxwin .dxopts { flex-wrap: wrap; }
-  .duxwin #dxname { flex: 1 1 130px; min-width: 110px; }
+.duxwin .dxopts { gap: 4px; }
+  .duxwin .dxopts button { padding-left: 6px; padding-right: 6px; }
+  @media (max-width: 480px) { .duxwin .dxopts { gap: 3px; } .duxwin .dxopts button { padding-left: 4px; padding-right: 4px; font-size: 12px; } .duxwin .dxopts .chk { font-size: 12px; gap: 2px; } }
+  .duxwin #dxname { flex: 1 1 0; min-width: 40px; }
 .modal .body { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
 .card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 0 0 8px; font-weight: 600; }
@@ -2171,7 +2173,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
 <div class="fwin duxwin" id="duxwin" hidden role="dialog" aria-labelledby="dxtitle">
   <header class="fhead"><h2 id="dxtitle">DUX Builder</h2><button id="dxhelpbtn" class="dxhq" title="Help">?</button><button data-close title="Close (Esc)">✕</button></header>
   <div class="body">
-    <p class="note dxhelp"><b>1</b> Record, and play so that object moves. <b>2</b> Pick, and click object on screen. <b>3</b> Choose its color.</p>
+    <p class="note dxhelp"><b>1</b> Record, and play so that object moves.<br><b>2</b> Pick, and click object on screen.<br><b>3</b> Choose its color.</p>
     <div class="ldrow"><button id="dxrec" class="primary" title="Record what program draws. Play meanwhile, so that object is drawn">● Record</button><button id="dxauto" title="A first pass in one button: every moving object gets a color">Auto</button><button id="dxpick" title="Click object on screen: its color is yours then">Pick</button><button id="dxpaint" title="Paint pixels of object: details in their own colors">Paint</button><button id="dxundo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button><button id="dxredo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button><button id="dxclear" title="Forget recording and objects">Clear</button><button id="dxall" title="Clear everything: recording, objects, loaded dux and its colors (ZX picture again)">Clear all</button><span id="dxstat" class="dxdim"></span></div>
     <div class="ldrow dxpr" id="dxpr" hidden><label class="dxbr">Brush <input type="color" id="dxbrush" value="#ff0000" title="Color of brush"></label><select id="dxtool" title="Pixel: drag over pixels. Fill object: all pixels of clicked sprite. Fill layer: all pixels drawn from the same graphics as clicked one (a sprite apart from background of one routine). Rectangle: drag a frame. Erase: back to program's own color. Pipette: take color from screen"><option value="pixel">Pixel</option><option value="fill">Fill object</option><option value="layer">Fill layer</option><option value="rect">Rectangle</option><option value="erase">Erase</option><option value="drop">Pipette</option></select><span class="dxsw" id="dxsw"></span><span class="dxdim" id="dxpmsg"></span></div>
     <div class="dximph" id="dximph" hidden></div>
