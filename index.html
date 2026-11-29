@@ -2,10 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261129121957">
+<meta name="build" content="20261129123035">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<script>/* Input / Landscape whole width: viewport-fit=cover only while a phone is in landscape (upright it would put taps beside what is drawn); app.js keeps it up on turning */try { if (localStorage.getItem("unreal.fullwide") === "1") { document.documentElement.classList.add("wide"); if (matchMedia("(orientation: landscape) and (max-height: 540px) and (pointer: coarse)").matches) document.querySelector("meta[name=viewport]").content += ", viewport-fit=cover"; } } catch (e) {}</script>
-<style>html.wide:not(.land) { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); } /* upright: inside safe area, as without cover */</style>
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <script>
@@ -310,7 +308,7 @@ body.land #stage { position: fixed; left: 0; right: 0; padding: 0; margin: 0 aut
 body.land #vkbd { position: fixed; inset: 0; margin: 0; padding: 0; z-index: 20; pointer-events: none; background: none; }
 .vk-splitw { position: absolute; inset: 0; pointer-events: none; }
 .vk-half { position: absolute; bottom: var(--lbot, 6px); width: var(--kbw, 400px); background: transparent !important; pointer-events: none; }
-.vk-half.l { left: var(--lx, calc(4px + var(--sl, 0px))); } .vk-half.r { right: calc(4px + var(--sr, 0px)); }
+.vk-half.l { left: var(--lx, 4px); } .vk-half.r { right: 4px; }
 .vk-half .vk-key, .vk-half .zk, .vk-half .zq { pointer-events: auto; }
 .vk-half .z48s { display: none; }
 .vk-half.vk-zx { grid-auto-rows: calc(var(--kbw, 400px) * .078); } .vk-half .vk-key { height: calc(var(--kbw, 400px) * .062); font-size: calc(var(--kbw, 400px) * .022); }
@@ -322,7 +320,7 @@ body.land #vkbd { position: fixed; inset: 0; margin: 0; padding: 0; z-index: 20;
 @media (max-width: 600px) { .vk-xtf .vk-key.tiny, .vk-xtf .vk-key.nav { font-size: clamp(5.5px, 1.5vw, 8px); letter-spacing: -.03em; } } /* a phone upright: labels stay apart */
 body.land #screenwrap .corner { z-index: 25; }
 /* JOY: stick and fire at edges of page, as wide as room beside screen */
-body.land .vk-ovl { position: fixed; inset: 0; --js: var(--ljs, 1) !important; padding: 0 calc(6px + var(--sr, 0px)) var(--lbot, 6px) calc(6px + var(--sl, 0px)); }
+body.land .vk-ovl { position: fixed; inset: 0; --js: var(--ljs, 1) !important; padding: 0 6px var(--lbot, 6px); }
 body.land .vk-ovl .vk-fires.x { margin-bottom: calc((200px - 172px) * var(--js) / 2); } /* FIRE and 3 buttons: their middle on middle of stick */
 .vk-ovl { position: absolute; inset: 0; pointer-events: none; z-index: 5; display: flex; align-items: flex-end; justify-content: space-between;
   padding: 0 3% 34px; line-height: normal; --js: 1; }
@@ -1386,7 +1384,6 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
             <label class="chk" title="Drag on screen moves pointer. Programs move their pointer 1 or 2 pixels per Kempston step: if pointer runs ahead of / behind finger, switch this">Touch mouse: program pointer moves
               <select data-pop-class="cmpop" id="tmscale"><option value="1">1 px per step</option><option value="2">2 px per step</option></select></label>
             <label class="chk" title="Phones and tablets: off — text fields do not open system keyboard, type with on-screen keyboards (the one in use types into field in focus). On: system keyboard, as usual"><input type="checkbox" id="syskbd"> System keyboard in text fields</label>
-            <label class="chk" title="A phone in landscape (home screen app too): page is drawn under notch and rounded corners as well, whole width goes to on-screen keyboards, their keys are bigger. Off: inside safe area, as before"><input type="checkbox" id="fullwide"> Landscape: use whole width (under notch)</label>
             <label class="chk" title="A click on emulator screen captures mouse as mouse button of toolbar does (Esc releases it)"><input type="checkbox" id="mclick"> Capture mouse by a click on screen</label>
             <label class="chk" title="Kempston mouse: left and right button change places (bit 0 of #FADF: right button, as on original Kempston mouse; off: left one, as ZX Evo)"><input type="checkbox" id="mswap"> Swap Mouse Buttons</label>
             <label class="chk" title="ZX Spectrum Next. Auto: PC layout of the other models; a program that reads extended keys of Next itself (NR #68 bit 4: SymbOS) gets Next's own keys. Next: Shift = Caps Shift, Ctrl = Symbol Shift, symbols as typed on Next (SymbOS: as its own keyboard table has them), arrows, Backspace, Delete, Esc, Tab, Caps Lock extended keys">ZX Spectrum Next keys
