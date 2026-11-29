@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261129042254">
+<meta name="build" content="20261129081634">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -308,7 +308,7 @@ body.land #stage { position: fixed; left: 0; right: 0; padding: 0; margin: 0 aut
 body.land #vkbd { position: fixed; inset: 0; margin: 0; padding: 0; z-index: 20; pointer-events: none; background: none; }
 .vk-splitw { position: absolute; inset: 0; pointer-events: none; }
 .vk-half { position: absolute; bottom: var(--lbot, 6px); width: var(--kbw, 400px); background: transparent !important; pointer-events: none; }
-.vk-half.l { left: 4px; } .vk-half.r { right: 4px; }
+.vk-half.l { left: calc(4px + var(--sl, 0px)); } .vk-half.r { right: calc(4px + var(--sr, 0px)); }
 .vk-half .vk-key, .vk-half .zk, .vk-half .zq { pointer-events: auto; }
 .vk-half .z48s { display: none; }
 .vk-half.vk-zx { grid-auto-rows: calc(var(--kbw, 400px) * .078); } .vk-half .vk-key { height: calc(var(--kbw, 400px) * .062); font-size: calc(var(--kbw, 400px) * .022); }
@@ -320,7 +320,7 @@ body.land #vkbd { position: fixed; inset: 0; margin: 0; padding: 0; z-index: 20;
 @media (max-width: 600px) { .vk-xtf .vk-key.tiny, .vk-xtf .vk-key.nav { font-size: clamp(5.5px, 1.5vw, 8px); letter-spacing: -.03em; } } /* a phone upright: the labels stay apart */
 body.land #screenwrap .corner { z-index: 25; }
 /* JOY: the stick and fire at the edges of the page, as wide as the room beside the screen */
-body.land .vk-ovl { position: fixed; inset: 0; --js: var(--ljs, 1) !important; padding: 0 6px var(--lbot, 6px); }
+body.land .vk-ovl { position: fixed; inset: 0; --js: var(--ljs, 1) !important; padding: 0 calc(6px + var(--sr, 0px)) var(--lbot, 6px) calc(6px + var(--sl, 0px)); }
 body.land .vk-ovl .vk-fires.x { margin-bottom: calc((200px - 172px) * var(--js) / 2); } /* FIRE and the 3 buttons: their middle on the middle of the stick */
 .vk-ovl { position: absolute; inset: 0; pointer-events: none; z-index: 5; display: flex; align-items: flex-end; justify-content: space-between;
   padding: 0 3% 34px; line-height: normal; --js: 1; }
@@ -1384,6 +1384,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
             <label class="chk" title="Drag on the screen moves the pointer. Programs move their pointer 1 or 2 pixels per Kempston step: if the pointer runs ahead of / behind the finger, switch this">Touch mouse: program pointer moves
               <select data-pop-class="cmpop" id="tmscale"><option value="1">1 px per step</option><option value="2">2 px per step</option></select></label>
             <label class="chk" title="Phones and tablets: off — text fields do not open the system keyboard, type with the on-screen keyboards (the one in use types into the field in focus). On: the system keyboard, as usual"><input type="checkbox" id="syskbd"> System keyboard in text fields</label>
+            <label class="chk" title="A phone in landscape (the home screen app too): the page is drawn under the notch and the rounded corners as well, the whole width goes to the on-screen keyboards, their keys are bigger. Off: inside the safe area, as before"><input type="checkbox" id="fullwide"> Landscape: use the whole width (under the notch)</label>
             <label class="chk" title="A click on the emulator screen captures the mouse as the mouse button of the toolbar does (Esc releases it)"><input type="checkbox" id="mclick"> Capture mouse by a click on the screen</label>
             <label class="chk" title="Kempston mouse: left and right button change places (bit 0 of #FADF: the right button, as on the original Kempston mouse; off: the left one, as ZX Evo)"><input type="checkbox" id="mswap"> Swap Mouse Buttons</label>
             <label class="chk" title="ZX Spectrum Next. Auto: the PC layout of the other models; a program that reads the extended keys of the Next itself (NR #68 bit 4: SymbOS) gets the Next's own keys. Next: Shift = Caps Shift, Ctrl = Symbol Shift, symbols as typed on the Next (SymbOS: as its own keyboard table has them), arrows, Backspace, Delete, Esc, Tab, Caps Lock the extended keys">ZX Spectrum Next keys
