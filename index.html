@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261129114942">
+<meta name="build" content="20261129120331">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <script>/* Input / Landscape whole width: viewport-fit=cover is set before the page is laid out, once, and stays (iOS does not take a change of it on turning reliably) */try { if (localStorage.getItem("unreal.fullwide") === "1") { document.querySelector("meta[name=viewport]").content += ", viewport-fit=cover"; document.documentElement.classList.add("wide"); } } catch (e) {}</script>
-<style>html.wide:not(.land) { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); } /* upright: inside safe area, as without cover */</style>
+<style>body.rot #stage, body.rot #vkbd { opacity: 0; } #stage, #vkbd { transition: opacity .12s; }
+html.wide:not(.land) { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); } /* upright: inside safe area, as without cover */</style>
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <script>
