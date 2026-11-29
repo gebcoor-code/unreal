@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261129112055">
+<meta name="build" content="20261129114942">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<script>/* Input / Landscape whole width: viewport-fit=cover is set before the page is laid out, once, and stays (iOS does not take a change of it on turning reliably) */try { if (localStorage.getItem("unreal.fullwide") === "1") { document.querySelector("meta[name=viewport]").content += ", viewport-fit=cover"; document.documentElement.classList.add("wide"); } } catch (e) {}</script>
+<style>html.wide:not(.land) { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); } /* upright: inside safe area, as without cover */</style>
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <script>
@@ -308,7 +310,7 @@ body.land #stage { position: fixed; left: 0; right: 0; padding: 0; margin: 0 aut
 body.land #vkbd { position: fixed; inset: 0; margin: 0; padding: 0; z-index: 20; pointer-events: none; background: none; }
 .vk-splitw { position: absolute; inset: 0; pointer-events: none; }
 .vk-half { position: absolute; bottom: var(--lbot, 6px); width: var(--kbw, 400px); background: transparent !important; pointer-events: none; }
-.vk-half.l { left: calc(4px + var(--sl, 0px)); } .vk-half.r { right: calc(4px + var(--sr, 0px)); }
+.vk-half.l { left: var(--lx, calc(4px + var(--sl, 0px))); } .vk-half.r { right: calc(4px + var(--sr, 0px)); }
 .vk-half .vk-key, .vk-half .zk, .vk-half .zq { pointer-events: auto; }
 .vk-half .z48s { display: none; }
 .vk-half.vk-zx { grid-auto-rows: calc(var(--kbw, 400px) * .078); } .vk-half .vk-key { height: calc(var(--kbw, 400px) * .062); font-size: calc(var(--kbw, 400px) * .022); }
