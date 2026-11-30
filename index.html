@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261129162756">
+<meta name="build" content="20261130072108">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -1353,7 +1353,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
         </div>
         <div class="card" id="dmbox">
           <h3>DivMMC <span class="h3n">esxDOS</span></h3>
-          <label class="chk" title="DivMMC on Pentagon, ZX Spectrum 48K / 128K / +2, Scorpion: esxDOS in its 8K ROM (rom/esxmmc.zip with ESXMMC.BIN inside, or rom/esxmmc.rom), 128K of RAM, its own card (MMC) next to Z-Controller's: two cards at once. Automap at RST 0 / 8 / #38, #66, #04C6, #0562 and #3D00..#3DFF (esxDOS returns from ROM through #3DFD: TR-DOS entry of Beta 128 is off; esxDOS has its own TR-DOS), paged out at #1FF8. Ports #E3, #E7 (bit 0: its card), #EB. Restarts machine"><input type="checkbox" id="dmon">DivMMC (esxDOS)</label>
+          <label class="chk" title="DivMMC on Pentagon, ZX Spectrum 48K / 128K / +2 / +3, Scorpion: esxDOS in its 8K ROM (rom/esxmmc.zip with ESXMMC.BIN inside, or rom/esxmmc.rom), 128K of RAM, its own card (MMC) next to Z-Controller's: two cards at once. Automap at RST 0 / 8 / #38, #66, #04C6, #0562 and #3D00..#3DFF (esxDOS returns from ROM through #3DFD: TR-DOS entry of Beta 128 is off; esxDOS has its own TR-DOS), paged out at #1FF8. Ports #E3, #E7 (bit 0: its card), #EB. Restarts machine"><input type="checkbox" id="dmon">DivMMC (esxDOS)</label>
           <div class="drive" id="sd2card"><span class="dl" title="SD card of DivMMC">MMC:</span><span class="dname">— empty —</span>
             <button class="ins" title="Mount an SD card image for DivMMC (.img, .vhd or a ZIP with it)">Insert</button>
             <button class="save" title="Download image (with changes)">Save</button>
@@ -1455,7 +1455,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
           </div>
         </div>
         <div class="card">
-          <h3 class="hdef">ZXBUS sound cards<button class="defbtn" id="ulaz_def" title="Default: MoonSound INT Card">↺</button></h3>
+          <h3 class="hdef">ZXBUS sound cards<button class="defbtn" id="ulaz_def" title="Default: MoonSound INT Card, MIDI device Auto, built-in synth">↺</button></h3>
           <div class="optgrid sndgrid">
             <label for="zxms">ZX-MultiSound</label>
             <select data-pop-class="cmpop" id="zxms" title="2 × YM2203 (TurboSound FM), SAA1099 (#FF / #1FF), General Sound, SounDrive; Max: + YMF262 OPL3 (#C4-#C7). Sets AY, GS and Covox / SD here. Auto: each part off until a program uses it — SAA at a write to #FF / #1FF, TurboSound at a chip select of #FE / #FF on #FFFD, TurboSound FM at #F8-#FD, GS as its own Auto (not on ATM / ZX Evo: #FF is their palette)"><option value="">Off</option><option value="auto">Auto</option><option value="a2">Rev.A2</option><option value="max">Max (+ OPL3)</option></select>
@@ -1466,6 +1466,12 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
             <div class="moonhzrow" id="moonhzrow" title="INT rate instead of frame INT (60 Hz: MSX music). Picture and frame stay 50 Hz"><input type="number" class="moonhz" id="moonhz" min="10" max="1000" step="1" value="60"> Hz</div>
             <div class="span3 moonrow"><span class="ranote" id="moonrom"></span></div>
             <label for="vol11">OPL3/OPL4</label><input type="range" id="vol11" data-snd="11" min="0" max="200" step="5"><output for="vol11"></output>
+            <label for="shama">MIDI device</label>
+            <select data-pop-class="cmpop" id="shama" title="Where MIDI players send notes. Auto: both ways below at once. ShamaZX: interface ShamaZX, data to #A0CF, status #A1CF (player's MIDI device #FB). AY port A: serial line on bit 2 of AY register 14, as ZX Spectrum 128 MIDI out (player's device #FD / #FE / #FF). Machine reset stops notes"><option value="auto">Auto (ShamaZX + AY)</option><option value="shama">ShamaZX (#A0CF)</option><option value="ay">AY port A (ZX 128)</option><option value="off">Off</option></select>
+            <label for="shamaout">MIDI output</label>
+            <select data-pop-class="cmpop" id="shamaout" title="Built-in synth: simple tones in page (no samples). Web MIDI port: first MIDI output of this computer (a real synth or software one; browser asks permission)"><option value="synth">Built-in synth</option><option value="midi">Web MIDI port</option></select>
+            <label for="shamatest">MIDI Test</label><button id="shamatest" style="grid-column: span 2; justify-self: start; width: auto;" title="Play a chord on chosen output">Play chord</button>
+            <label for="shamavol">MIDI volume</label><input type="range" id="shamavol" min="0" max="100" step="5"><output for="shamavol"></output>
           </div>
         </div>
         <div class="card">
@@ -1597,7 +1603,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
         <table class="keys">
           <tr><td>Video</td><td>ZX 256x192; ATM 320x200, 640x200, 80x25; GMX 640x200; SAM Coupé modes 1–4 (up to 512x192); TS-Conf 16c / 256c up to 360x288, text 720; Sprinter 320x256 (256c), 640x256 (16c), text 80x32, by 8x8 cells, accelerator; Spectrum Next Layer 2, sprites, tilemap, copper; raster effects; filters (Options / Video, see Filters below): CRT, PAL, Scale 2x / 3x, xBR, Anti-Text64, Anti-Text42</td></tr>
           <tr><td>Sound</td><td>AY/YM2149, TurboSound FM, SAA1099, Soundrive / Covox, Sprinter Covox Blaster (stereo, 16-bit), Spectrum Next DACs</td></tr>
-          <tr><td>ZXBUS cards</td><td>ZX-MultiSound Rev.A2 / Max (OPL3), ZXM-MoonSound (OPL4, YRW801 ROM)</td></tr>
+          <tr><td>ZXBUS cards</td><td>ZX-MultiSound Rev.A2 / Max (OPL3), ZXM-MoonSound (OPL4, YRW801 ROM), MIDI out (ShamaZX #A0CF / #A1CF or AY port A; built-in synth or Web MIDI)</td></tr>
           <tr><td>General Sound</td><td>NeoGS: Z80, 512KB ROM, 2MB RAM, 8 ch; clock by #0F bits 5-4: #00 24, #20 20, #10 12, #30 10 MHz. GS 12 MHz (Options / Sound): classic General Sound, ROM 1.04, 4 ch, no #0F</td></tr>
           <tr><td>Disks</td><td>Beta 128 (WD1793): TR-DOS, CP/M, iS-DOS; Sprinter: PC floppies (FAT12, 720K); SAM Coupé (WD1772): MGT, SAD; +3 (µPD765)</td></tr>
           <tr><td>HDD, SD</td><td>IDE: ATM, NEMO, DIVIDE, SMUC, PROFI, Sprinter; SD card: Z-Controller; DivMMC with esxDOS and its own card, Gotek with FlashFloppy Direct Access and a USB stick image (Pentagon, ZX Spectrum 48K / 128K / +2, Scorpion; esxDOS: rom/esxmmc.zip); real card timing (Ideal / Realistic / Slow); images HDD, HDF, VHD, IMG</td></tr>
@@ -1789,6 +1795,8 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
       <tr><td>Server list</td><td>trd/trd.json: [{"name": "…", "run": "?model=atm710&amp;a=trd/x.zip&amp;cpm=b:x&amp;xt=1", "tag": "ATM"}]: Load starts REST link ("Autostart after load", machine can be changed) or only mounts its file; "url" instead of "run": file (Autostart after load: a disk boots, a TS-Conf SD card runs its program). Use boot.b and Autostart TRDOS are for files of this computer. Tags: CPM HDD PRO SD TRD OS SPG (TS-Conf program: starts ZX Evo TS-Conf). A line that starts with # is a comment (trd.json, hdd.json, sd.json). A file in a link with no folder (sd=osz.zip in sd/sd.json) is in list's folder; with a folder (trd/x.zip): from site root</td></tr>
       <tr><td>Server ROMs</td><td>rom/&lt;name&gt;.zip (or rom/&lt;name&gt;.rom); parts for ROM sets: rom/roms.json</td></tr>
     </table>
+    <h4>MIDI</h4>
+    <p>MIDI players (device is set in player) send notes by one of two ways, both are emulated: ShamaZX interface (bytes to port #A0CF, #A1CF is status; bit 6 busy: never busy here) and serial line of AY register 14, bit 2 (31250 baud, as MIDI out of ZX Spectrum 128; AY of TurboSound too). Options → Sound → ZXBUS: MIDI device (Auto: both), output (Built-in synth: simple waveforms, drums by noise, no sound bank; Web MIDI port: first MIDI output of computer, Chrome / Edge) and volume. Machine reset stops notes.</p>
     <h4>MoonSound INT</h4>
     <p>Players of MSX music (OPL4) keep tempo at 60 Hz, while ZX frame INT is 50 Hz. Options → Sound → MoonSound INT (also Options → ULA) sets where their INT comes from:</p>
     <table class="keys">
@@ -1998,8 +2006,8 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
       <tr><td>fdd=</td><td>disk image (path on this site) with its drive: a:trd/game.trd or b:trd/work.trd; without drive (fdd=trd/game.trd) goes to A:. Two fdd= for both drives. Path from site root: a:/soft/game.trd. Old a= and b= work too. ATM CP/M works with A: only (its B:)</td></tr>
       <tr><td>hdd0= hdd1=</td><td>HDD image for HDD 0 (master) or HDD 1 (slave): zip with image and its .chs, or .hdd (e.g. hdd0=hdd/cpm.zip); hdd= is HDD 0. ATM CP/M works with HDD 0 only (its C:)</td></tr>
       <tr><td>sd=</td><td>SD card image for Z-Controller: .img, .vhd or zip with it (e.g. sd/card.zip)</td></tr>
-      <tr><td>mmc=</td><td>SD card image for DivMMC (Pentagon, ZX Spectrum 48K / 128K / +2, Scorpion): .img, .vhd or zip with it; DivMMC goes on for this visit. Two cards at once with sd=. esxDOS boots from a card with its SYS folder</td></tr>
-      <tr><td>divmmc=1</td><td>DivMMC (Pentagon, ZX Spectrum 48K / 128K / +2, Scorpion) for this visit (0: off): esxDOS from rom/esxmmc.zip (ESXMMC.BIN inside) or rom/esxmmc.rom, 128K RAM, ports #E3 #E7 #EB; #3Dxx is its own (TR-DOS through esxDOS)</td></tr>
+      <tr><td>mmc=</td><td>SD card image for DivMMC (Pentagon, ZX Spectrum 48K / 128K / +2 / +3, Scorpion): .img, .vhd or zip with it; DivMMC goes on for this visit. Two cards at once with sd=. esxDOS boots from a card with its SYS folder</td></tr>
+      <tr><td>divmmc=1</td><td>DivMMC (Pentagon, ZX Spectrum 48K / 128K / +2 / +3, Scorpion) for this visit (0: off): esxDOS from rom/esxmmc.zip (ESXMMC.BIN inside) or rom/esxmmc.rom, 128K RAM, ports #E3 #E7 #EB; #3Dxx is its own (TR-DOS through esxDOS)</td></tr>
       <tr><td>sdtiming=</td><td>waits of a real SD card, both cards: ideal (none), realistic (NCR 1-8 bytes, token 0.1-2 ms, busy after write 0.25-20 ms, ready 50-500 ms after first ACMD41), slow (8 bytes, 100 ms, 250 ms, 1 s)</td></tr>
       <tr><td>gotek=</td><td>Gotek with FlashFloppy (Pentagon, ZX Spectrum 48K / 128K / +2, Scorpion) in drive A: or B: with its USB stick image, FAT16 / FAT32: gotek=b:sd/stick.img. A Gotek with no display: its slots images of stick's root (no folders), by name; IMAGE_A.CFG keeps the one chosen. Direct Access on cylinders 254-255 while an image is mounted (FlashFloppy 3.42)</td></tr>
       <tr><td>gotekfw=</td><td>FlashFloppy version of Gotek: 342 (default) or 344 (3.44m1: slots sorted by name up to dot, then extension)</td></tr>
@@ -2049,7 +2057,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
       <label class="chk"><input type="checkbox" id="ra_a">fdd</label><span class="rarow"><select id="rav_fdrv" class="radrv" title="Drive"><option value="a">A:</option><option value="b">B:</option></select><input id="rav_a" list="ra_files" placeholder="trd/game.trd" spellcheck="false" autocomplete="off"></span>
       <label class="chk"><input type="checkbox" id="ra_hdd">hdd</label><span class="rarow"><select id="rav_hdrv" class="radrv" title="HDD"><option value="0">0</option><option value="1">1</option></select><input id="rav_hdd" list="ra_hdds" placeholder="hdd/cpm.zip" spellcheck="false" autocomplete="off"></span><datalist id="ra_files"></datalist><datalist id="ra_hdds"></datalist><datalist id="ra_sds"></datalist>
       <label class="chk"><input type="checkbox" id="ra_sd">sd</label><input id="rav_sd" list="ra_sds" placeholder="sd/card.zip" spellcheck="false" autocomplete="off">
-      <label class="chk" title="mmc=: SD card of DivMMC (Pentagon, ZX Spectrum 48K / 128K / +2, Scorpion; DivMMC goes on for visit)"><input type="checkbox" id="ra_sd2">mmc</label><input id="rav_sd2" list="ra_sds" placeholder="sd/esxdos.zip" spellcheck="false" autocomplete="off">
+      <label class="chk" title="mmc=: SD card of DivMMC (Pentagon, ZX Spectrum 48K / 128K / +2 / +3, Scorpion; DivMMC goes on for visit)"><input type="checkbox" id="ra_sd2">mmc</label><input id="rav_sd2" list="ra_sds" placeholder="sd/esxdos.zip" spellcheck="false" autocomplete="off">
       <label class="chk" title="gotek=: Gotek (Pentagon, ZX Spectrum 48K / 128K / +2, Scorpion) in drive A: or B: with its USB stick image (FAT16 / FAT32)"><input type="checkbox" id="ra_gk">gotek</label><span class="rapair" style="display:flex;gap:4px;min-width:0"><select id="rav_gkd" style="flex:0 0 auto"><option value="a">A:</option><option value="b">B:</option></select><input id="rav_gk" list="ra_sds" placeholder="sd/stick.img" spellcheck="false" autocomplete="off" style="flex:1;min-width:0"></span>
       <label class="chk" title="A file of this browser's storage (Load / Browser storage) as brw:NAME, in parameter of its kind: a disk fdd=a:, a snapshot / RZX snap=, a tape tape=, an HDD hdd0=, an SD card sd=, a DivMMC card mmc=. Link works in this browser only"><input type="checkbox" id="ra_brw">storage</label><select id="rav_brw"><option value="">— (no files)</option></select>
       <label class="chk" title="sdtiming=: waits of a real SD card (realistic: with sdseed=, the same waits each time)"><input type="checkbox" id="ra_sdtime">sdtiming</label><select id="rav_sdtime"><option value="0">Ideal</option><option value="1">Realistic</option><option value="2">Slow</option></select>
