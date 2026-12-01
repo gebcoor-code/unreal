@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261130160148">
+<meta name="build" content="20261201111446">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -609,16 +609,35 @@ select:focus { outline: none; } select:focus-visible { border-color: var(--accen
 .duxwin { width: min(560px, calc(100vw - 8px)); }
 .pokwin { width: min(520px, calc(100vw - 8px)); }
 .pokwin .pklist { width: 100%; min-height: 110px; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: 12px ui-monospace, Consolas, monospace; padding: 2px; }
-.pokwin .pkitems { min-height: 70px; }
 .pokwin .body { flex: 1 1 auto; }
 .pokwin .ldrow { flex-wrap: wrap; }
 .pokwin .ldrow + .ldrow { margin-top: 0; }
-.pokwin .pkv { flex: 1 1 11ch; width: auto; min-width: 11ch; max-width: 22ch; }
-.pokwin .pklist, .pokwin .pkt { flex: 2 0 auto; }
-.pokwin .pkitems, .pokwin .pkt { flex-grow: 1; }
-.pokwin .pkt { resize: none; }
-.pokwin .ldrow:has(.pkv) .chk { white-space: nowrap; }
-.pokwin .pkt { width: 100%; box-sizing: border-box; min-height: 70px; resize: vertical; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: 12px ui-monospace, Consolas, monospace; padding: 4px; white-space: pre; overflow: auto; }
+.pokwin .pklist { flex: 2 0 auto; }
+.pokwin .pkfound { font-size: 12px; opacity: .85; margin-left: 4px; }
+.pokwin .pkprog[hidden] { display: none; }
+.pokwin .pkprog { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.pokwin .pkbarw { flex: 1; height: 8px; background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.pokwin #pkbar { height: 100%; width: 0; background: var(--accent, #4a9); }
+.pokwin .pkhead { display: flex; align-items: baseline; gap: 8px; }
+.pokwin .pktabw { flex: 1 0 auto; min-height: 96px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); overflow: hidden; }
+.pokwin .pkth, .pokwin .pkr { display: grid; grid-template-columns: 22px minmax(60px, 1.4fr) 7ch 8ch minmax(7ch, 1fr) minmax(7ch, 1fr); gap: 4px; align-items: center; padding: 2px 4px; }
+.pokwin .pkth { font-size: 11px; opacity: .7; border-bottom: 1px solid var(--line); }
+.pokwin .pktab { overflow-y: auto; flex: 1 1 auto; min-height: 70px; }
+.pokwin .pkr.sel { background: color-mix(in srgb, var(--text) 12%, transparent); }
+.pokwin .pkr input[type=text], .pokwin .pkr input:not([type]), .pokwin .pkr select { height: 24px; min-width: 0; width: 100%; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font: 12px ui-monospace, Consolas, monospace; }
+.pokwin .pkdet summary { cursor: pointer; font-size: 12px; opacity: .8; }
+.pokwin .pkt { width: 100%; box-sizing: border-box; min-height: 70px; resize: vertical; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: 12px ui-monospace, Consolas, monospace; padding: 4px; white-space: pre; overflow: auto; margin-top: 4px; }
+.pokwin .pksdlg { position: absolute; inset: 0; z-index: 6; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 8px; }
+.pokwin .pksdlg[hidden] { display: none; }
+.pokwin .pkdbox { width: min(400px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+.pokwin .pkdbox h3 { margin: 0 0 2px; font-size: 14px; }
+.pokwin .pkfld { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; align-items: center; font-size: 12px; }
+.pokwin .pkfld[hidden] { display: none; }
+.pokwin .pkpair { display: flex; gap: 6px; min-width: 0; }
+.pokwin .pkpair select { flex: 0 0 5em; }
+.pokwin .pkpair input { flex: 1; min-width: 0; }
+.pokwin .pkfld select, .pokwin .pkfld input { height: 28px; min-width: 0; width: 100%; box-sizing: border-box; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; font: 12px ui-monospace, Consolas, monospace; }
+.pokwin .pkbtns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 .pokwin input[type=text], .pokwin input:not([type]) { min-width: 0; }
 .pokwin h4 { margin: 8px 0 4px; font-size: 12px; opacity: .8; }
 .duxwin .dxlist { border: 1px solid var(--line); border-radius: 6px; max-height: 260px; min-height: 60px; overflow-y: auto; background: var(--panel2); font: 12px ui-monospace, Consolas, monospace; }
@@ -1148,7 +1167,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
           <button id="pfbtn"><svg><use href="#i-perf"/></svg><span>Performance</span></button>
           <button id="sibtn"><svg><use href="#i-info"/></svg><span>System Info</span></button>
           <button id="dxbtn" title="Colors for a ZX ULAX .dux made from program running now"><svg><use href="#i-gfx"/></svg><span>DUX Builder</span></button>
-          <button id="pkbtn" title="Find lives and other values in memory (new, equal, changed, more, less), save found as a .POK file, load and apply a .POK"><svg><use href="#i-bug"/></svg><span>Poke Finder</span></button>
+          <button id="pkbtn" title="Search a value in memory (lives, ammo), keep found addresses in a table, freeze or change them, save as a .POK, load a .POK"><svg><use href="#i-bug"/></svg><span>Poke Finder</span></button>
           <button id="rabtn"><svg><use href="#i-link"/></svg><span>REST API link</span></button>
         </div>
       </div>
@@ -1456,7 +1475,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
           </div>
         </div>
         <div class="card">
-          <h3 class="hdef">ZXBUS sound cards<button class="defbtn" id="ulaz_def" title="Default: MoonSound INT Card, MIDI device Auto, built-in synth">↺</button></h3>
+          <h3 class="hdef">ZXBUS sound cards<button class="defbtn" id="ulaz_def" title="Default: MoonSound INT Card">↺</button></h3>
           <div class="optgrid sndgrid">
             <label for="zxms">ZX-MultiSound</label>
             <select data-pop-class="cmpop" id="zxms" title="2 × YM2203 (TurboSound FM), SAA1099 (#FF / #1FF), General Sound, SounDrive; Max: + YMF262 OPL3 (#C4-#C7). Sets AY, GS and Covox / SD here. Auto: each part off until a program uses it — SAA at a write to #FF / #1FF, TurboSound at a chip select of #FE / #FF on #FFFD, TurboSound FM at #F8-#FD, GS as its own Auto (not on ATM / ZX Evo: #FF is their palette)"><option value="">Off</option><option value="auto">Auto</option><option value="a2">Rev.A2</option><option value="max">Max (+ OPL3)</option></select>
@@ -1467,6 +1486,11 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
             <div class="moonhzrow" id="moonhzrow" title="INT rate instead of frame INT (60 Hz: MSX music). Picture and frame stay 50 Hz"><input type="number" class="moonhz" id="moonhz" min="10" max="1000" step="1" value="60"> Hz</div>
             <div class="span3 moonrow"><span class="ranote" id="moonrom"></span></div>
             <label for="vol11">OPL3/OPL4</label><input type="range" id="vol11" data-snd="11" min="0" max="200" step="5"><output for="vol11"></output>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="hdef">MIDI<button class="defbtn" id="midi_def" title="Default: MIDI device Auto, built-in synth, volume">↺</button></h3>
+          <div class="optgrid sndgrid">
             <label for="shama">MIDI device</label>
             <select data-pop-class="cmpop" id="shama" title="Where MIDI players send notes. Auto: both ways below at once. ShamaZX: interface ShamaZX, data to #A0CF, status #A1CF (player's MIDI device #FB). AY port A: serial line on bit 2 of AY register 14, as ZX Spectrum 128 MIDI out (player's device #FD / #FE / #FF). Machine reset stops notes"><option value="auto">Auto (ShamaZX + AY)</option><option value="shama">ShamaZX (#A0CF)</option><option value="ay">AY port A (ZX 128)</option><option value="off">Off</option></select>
             <label for="shamaout">MIDI output</label>
@@ -1561,6 +1585,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
           <div class="optcol vidhide">
             <label class="chk" title="Menu bar and frame of emulator window (~ = Shift + `); corner icons, MHz and FPS, OVL / AF and touch mouse buttons hide too: a click or a tap along top or bottom of screen shows them for 2 s"><input type="checkbox" id="vidbare"> Hide Menu Bar (~)</label>
             <label class="chk" title="Scorpion GMX (on when it starts): each picture is mix of last two frames: gigascreen pictures (two screens shown in turn) and objects drawn every other frame show steady. A 60 Hz display cannot show 50 frames a second evenly, so without it they flicker unevenly"><input type="checkbox" id="vidmix"> Mix Frames (GMX only)</label>
+            <label class="chk" id="vidflashl" title="Flash-Color (as UnrealSpeccy FlashColor): FLASH cells do not blink: their set pixels are a mix of ink and paper (more colors), clear pixels are black. Off: FLASH blinks, as on a real Spectrum"><input type="checkbox" id="vidflash"> Flash-Color</label>
             <label class="chk" title="Screen of phone, tablet or computer does not dim or lock while emulator is open (with a gamepad or a keyboard there are no taps to keep it on). Uses more battery"><input type="checkbox" id="vidwake"> Keep Screen On</label>
           </div>
         </div>
@@ -1590,6 +1615,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
           <tr><td>Profi 1024</td><td>1024K, ROM BIOS 2.2 (Micco Software), CP/M: <a href="https://zxart.ee/prod/250290" target="_blank" rel="noopener">get fdd img</a></td></tr>
           <tr><td>KAY 1024</td><td>1024K, JV Kramis 0.3</td></tr>
           <tr><td>Spectrum +3</td><td>128K, ROM 4.1, +3DOS (µPD765)</td></tr>
+          <tr><td>ZX Spectrum +2A</td><td>128K, ROM 4.1 (Amstrad +2A / +3), +3DOS without disk drive; ULA timings of +3 (preset SPECTRUM_PLUS3); DivMMC, Gotek</td></tr>
           <tr><td>Quorum 1024</td><td>1024K, ROM-MENU 4.2</td></tr>
           <tr><td>TASiS v5.40</td><td>from HDD, Turbo 2+ xBIOS 1.36</td></tr>
           <tr><td>iS-DOS Chic v5.01</td><td>from HDD, Turbo 2+ xBIOS 1.36</td></tr>
@@ -1645,7 +1671,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
           <tr><td>Performance</td><td>live graphs: Z80 load, host time, memory, disk, I/O, frames</td></tr>
           <tr><td>System Info</td><td>CPU, ports, disks, sound, host (live)</td></tr>
           <tr><td>DUX Builder</td><td>colors of running program into a .dux (ZX ULAX)</td></tr>
-          <tr><td>Poke Finder</td><td>search values (lives…) in memory, save and apply .POK</td></tr>
+          <tr><td>Poke Finder</td><td>search values (lives…) in memory, table with freeze, save and load .POK</td></tr>
           <tr><td>REST API link</td><td>fast link to start model (up to CP/M commands)</td></tr>
         </table>
       </div>
@@ -1766,6 +1792,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
       <tr><td>phone, landscape</td><td>screen fits whole height; always as with Hide Menu Bar (a tap along top or bottom edge shows icons for 2 s, top left one brings menu bar back); upright again: Hide Menu Bar as it was; on-screen keyboards are split: left half at left edge, right half at right edge (SPACE on both); joystick stick and fire at edges</td></tr>
       <tr><td>Top left corner</td><td>with menu bar: a tap shows button that hides it (for 3 s), a tap on it hides menu bar; with menu bar hidden the same button shows it back</td></tr>
       <tr><td>Hide Menu Bar</td><td>corner icons, MHz and FPS, OVL / AF, touch mouse buttons show for 2 s after a tap in strip along top or bottom of screen; disk / tape light, sound meter, "offline" and Tap for sound always stay</td></tr>
+      <tr><td>Flash-Color</td><td>Options / Video. As UnrealSpeccy FlashColor: cells with FLASH bit (bit 7 of attribute) do not blink; their set pixels are a mix of ink and paper (more colors), clear pixels are black; BRIGHT brightens both. Off by default; kept; disabled where picture is not a ZX attribute one (SAM Coupé, TS-Conf, Sprinter, ZX Spectrum Next)</td></tr>
       <tr><td>Keep Screen On</td><td>screen does not dim or lock while emulator is shown (Screen Wake Lock): for a gamepad or a keyboard, when nobody taps screen. Off by default, uses more battery; greyed when browser cannot do it</td></tr>
     </table>
     <h4>On-screen keyboards</h4>
@@ -1879,19 +1906,19 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
     <h4>Live, Apply, Save</h4><p>Live applies every change at once. Apply does it by hand. ↶ ↷ (Ctrl+Z, Ctrl+Y) undo and redo objects, painted pixels and colors. Original (hold) shows program without dux. Open dux loads a .dux; Add dux puts a second one after loaded one. Save .dux downloads file: parts of loaded dux that are on, edits, Builder's colors and painted pixels.</p>
     <h4>Clear, Clear all</h4><p>Clear forgets recording and objects. Clear all also removes loaded dux and its colors: ZX picture again. A reset of machine clears recording by itself, as program starts over.</p>
     <h4>All routines, Reach</h4><p>List for experts: every routine found, with its colors by hand. Reach is how many bytes around a drawing instruction get color settings; leave it at 24 unless a color leaks or does not reach.</p>
-    <h4>Limits</h4><p>Colors are set where program draws, so an object that is drawn by very routine that draws background takes background with it. A sprite drawn shifted by a loop or a table, by PUSH, or by instructions Builder does not know, may only be colored plainly. Save dux often.</p>
+    <h4>Limits</h4><p>Colors are set where program draws, so an object that is drawn by very routine that draws background takes background with it. A sprite drawn shifted by a loop or a table, by PUSH, or by instructions Builder does not know, may only be colored plainly. Paint works through a buffer too (a sprite is drawn into memory, then copied to screen): the sprite routine behind the copy is found. It does not color what a game rebuilds every frame (graphics unpacked again and again into a work area, flipped by a table lookup): there colors are lost at once, color of such an object by Pick instead. Save dux often.</p>
   </div>
 </div>
 <div id="pkhelp" hidden role="dialog" aria-label="Poke Finder help">
   <div class="dbghead fhead"><span>Poke Finder help</span><button id="pkhelpclose" title="Close">✕</button></div>
   <div class="hbody">
-    <p>Poke Finder looks for a value in memory of running program (lives, ammo, energy, time) and makes a .POK file of it, or applies pokes of a .POK file. Tools / Poke Finder. Search is in RAM.</p>
-    <h4>1. Search</h4><p>Press <b>New</b>: every byte of RAM is a candidate. Type value you see in program (decimal, or hex as #A0, $A0, 0xA0) and press <b>= value</b>. Then play until value changes and narrow down again: <b>= value</b> with new number, or without knowing number: <b>Changed</b>, <b>Same</b> (it did not change), <b>More</b>, <b>Less</b>, <b>More by</b> / <b>Less by</b> (it grew or fell by number in the "by" field). A few steps leave a short list. The <b>word</b> box searches 16-bit values (two bytes, low first).</p>
-    <h4>2. Look at result</h4><p>List shows page:offset of each address and Z80 address if it is mapped now. Select addresses (Ctrl, Shift: several). <b>Set</b> writes the "new value" there at once; with <b>Freeze</b> on, value is written again and again while window is open.</p>
-    <h4>3. Make a .POK</h4><p>Type name of poke ("Infinite lives") and the "new value" (value poke puts in), select addresses and press <b>Add</b>. Poke goes to list below and to text field under it. Add more pokes in the same way and press <b>Save .POK</b>.</p>
-    <h4>4. Load, paste, apply</h4><p><b>Load .POK</b> (or drop a .POK file on page) fills list. Text field under list is file itself: paste a POK text there or edit it, and list follows at once; field follows list too. <b>Remove</b> deletes selected pokes. Select pokes and press <b>Apply</b>: values are written into program. <b>Undo</b> puts back what last Apply changed. A poke with value 256 asks for it: type it in "new value" before Apply.</p>
-    <h4>Text of .POK</h4><p><b>N</b>name, then lines <b>M</b> or <b>Z</b> (last of poke): bank, address, value, original value; <b>Y</b> at end. Bank 8 is a CPU address as it is now; banks 0-7 are 16K pages at #C000.</p>
-    <h4>Limits</h4><p>A .POK holds addresses in banks 0-7 and in CPU address space only: addresses of other pages (above 7, on machines with more memory) cannot be saved and are skipped. A program that keeps a copy of value (a lives counter and its display), or sets it again by itself, needs more than one poke; look for counter by its changes, not by number on screen. Apply writes once; use Freeze for a value that program changes by itself.</p>
+    <p>Poke Finder looks for a value in memory of running program (lives, ammo, energy, time), keeps what it finds in a table where it can be changed or frozen, and saves the table as a .POK file or loads one. Tools / Poke Finder. Search is in RAM.</p>
+    <h4>1. Search</h4><p>Press <b>Search</b>. In window <b>Search step 1</b>: <b>Search for</b>: <i>Exact value</i> (you know the number on screen) or <i>Unknown value</i> (you do not know it: every address is kept and memory is remembered), <b>Value</b>: how memory is compared (= &lt;&gt; &gt;= &gt; &lt;= &lt;) and the value (decimal, or hex as #A0, $A0, 0xA0), <b>Type</b> (Int 8 is one byte, Int 16 two, Int 32 four, low byte first), <b>Range</b> (all RAM of every page; the Z80 address space as it is mapped now; or your own addresses in hex) and <b>Address multiple of</b> (1, 2 or 4). OK starts the search, progress and number found are shown above the list.</p>
+    <h4>2. Filter</h4><p>Change the value in program (lose a life, fire a shot) and press <b>Filter</b> (it appears after the first search). Window <b>Search step 2</b> asks what to compare; type, range and multiple stay as they were. <b>Exact value</b>: memory now against a value. The others compare memory now with what it was at the last step: <b>Changed</b>, <b>Same</b>, <b>More</b>, <b>Less</b>, <b>More by</b> and <b>Less by</b> (by exactly the number you type). The list shows the old value in brackets. Only the addresses that fit stay; repeat until a few are left. <b>Search</b> again starts a new search.</p>
+    <h4>3. Table</h4><p>Double-click a found address: it goes into the table below with name, address, type and value. Columns: <b>Freeze</b> (tick: the poke value is written again and again, also when the window is closed, until the machine is reset), <b>Name</b>, <b>Address</b> (hex; bank:address for a 16 KB bank at #C000), <b>Type</b>, <b>Value</b> (what memory holds now; type a new one and it is written at once, it becomes the poke value) and <b>Poke</b> (the value that <b>Apply</b>, Freeze and .POK use; empty means "ask"). Click a row to select it (Ctrl: more rows); <b>Delete</b> removes it. <b>Apply</b> puts the poke values of selected rows (all, if none) into the running program once (after <b>Load .POK</b>, say), <b>Undo</b> puts old values back.</p>
+    <h4>4. Save and load .POK</h4><p><b>Save .POK</b> saves the table; rows with the same name in a row are one poke. <b>Load .POK</b> (or drop a .POK file on page) puts its values into the table at once: a row for each byte, named as the poke; Apply or Freeze puts them into the program. <b>Text of .POK</b> is the file itself: paste a POK text there or edit it, and the table follows at once; the text follows the table too.</p>
+    <h4>Text of .POK</h4><p><b>N</b>name, then lines <b>M</b> or <b>Z</b> (last of poke): bank, address, value, original value; <b>Y</b> at end. Bank 8 is a CPU address as it is now; banks 0-7 are 16K pages at #C000. A value of 16 or 32 bits is saved as 2 or 4 bytes.</p>
+    <h4>Limits</h4><p>A .POK holds addresses in banks 0-7 and in CPU address space only: a row at another address (page above 7, on machines with more memory) works in the table but is skipped when saved. A program that keeps a copy of value (a lives counter and its display), or sets it again by itself, needs more than one poke; look for the counter by how it changes, not by the number on screen. Frozen values are written 50 times a second. A reset of the machine (the Reset button, a new machine, a model change) clears everything here: found addresses, the table and Freeze.</p>
   </div>
 </div>
 <div id="pfhelp" hidden role="dialog" aria-label="Performance help">
@@ -2166,25 +2193,33 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
 <div class="fwin pokwin" id="pokwin" hidden role="dialog" aria-labelledby="pktitle">
   <header class="fhead"><h2 id="pktitle">Poke Finder</h2><button id="pkhelpbtn" class="dxhq" title="Help">?</button><button data-close title="Close (Esc)">✕</button></header>
   <div class="body">
-    <p class="note">Find a value in RAM (lives, ammo, energy): press New, then narrow down while value changes in program. Save what is found as a .POK file, or paste a .POK text into field under list.</p>
-    <div class="ldrow"><input id="pkv" class="pkv" placeholder="value (dec, #A0)" spellcheck="false" autocomplete="off" title="Value to look for; decimal, or hex as #A0 / $A0 / 0xA0"><input id="pkd" class="pkv" placeholder="by (1, 2…)" spellcheck="false" autocomplete="off" title="For More by / Less by"><label class="chk" title="Search 16-bit values (low byte first)"><input type="checkbox" id="pkw">word</label></div>
-    <div class="ldrow"><button id="pknew" title="Start again: every byte of RAM is a candidate">New</button><button id="pkeq" class="primary" title="Keep addresses that hold value now">= value</button><button id="pkchg" title="Changed since last step">Changed</button><button id="pksame" title="Not changed since last step">Same</button><button id="pkinc" title="Bigger than at last step">More</button><button id="pkdec" title="Smaller than at last step">Less</button><button id="pkincd" title="Bigger by exactly number in by">More by</button><button id="pkdecd" title="Smaller by exactly number in by">Less by</button></div>
-    <select id="pkl" class="pklist" size="8" multiple title="Found addresses: page:offset, Z80 address when mapped (Ctrl / Shift: several)"></select>
-    <div class="ldrow"><input id="pkset" class="pkv" placeholder="new value" spellcheck="false" autocomplete="off"><button id="pkpoke" title="Write value at selected addresses">Set</button><label class="chk" title="Keep writing value (selected addresses)"><input type="checkbox" id="pkfrz">Freeze</label></div>
-    <h4>.POK</h4>
-    <p class="note pkcap">Pokes of list below: select them and press <b>Apply</b> (or double-click one): they are written into running program, once. Paste or load a .POK and they are selected already.</p>
-    <div class="ldrow"><input id="pkname" placeholder="name of poke (Infinite lives)" spellcheck="false" autocomplete="off" maxlength="40" style="flex:1"><button id="pkadd" title="Selected addresses become one poke with this name, value in field above (or current one)">Add</button></div>
-    <select id="pki" class="pklist pkitems" size="4" multiple title="Pokes of file"></select>
-    <textarea id="pkt" class="pkt" rows="5" spellcheck="false" autocomplete="off" placeholder="The .POK text: paste it here (Ctrl+V) or copy it; list above follows" title="Text of the .POK file. What is typed or pasted here goes into list at once; list changes this text"></textarea>
-    <div class="ldrow"><button id="pkapply" title="Write selected pokes into program">Apply</button><button id="pkundo" title="Put memory back as it was before Apply">Undo</button><button id="pkdel" title="Remove selected pokes from list">Remove</button><button id="pkload" title="Open a .POK file">Load .POK</button><button id="pksave" class="primary" title="Save list as a .POK file">Save .POK</button></div>
+    <div class="ldrow"><button id="pksearch" class="primary" title="Search for a value in memory of running program">Search</button><button id="pkfilter" hidden title="Look again at what was found, with a new value: only the addresses that still fit stay">Filter</button><span id="pkfound" class="pkfound"></span></div>
+    <div id="pkprog" class="pkprog" hidden><div class="pkbarw"><div id="pkbar"></div></div><span id="pkptxt"></span></div>
+    <select id="pkl" class="pklist" size="8" multiple title="Found addresses: page:offset, Z80 address when mapped, value. Double-click one to put it into the table"></select>
+    <div class="pkhead"><h4>Table</h4><span class="note">double-click a found address to add it</span></div>
+    <div class="pktabw"><div class="pkth"><span title="Freeze">❄</span><span>Name</span><span>Address</span><span>Type</span><span>Value</span><span>Poke</span></div><div id="pktab" class="pktab"></div></div>
+    <div class="ldrow"><button id="pkwrite" title="Put the Poke values of the selected rows (all rows, if none selected) into the running program, once. Freeze does it again and again">Apply</button><button id="pkundo" title="Put memory back as it was before Apply">Undo</button><button id="pkdel" title="Remove the selected row from the table">Delete</button><button id="pkload" title="Open a .POK file: its values go into the table">Load .POK</button><button id="pksave" class="primary" title="Save the table as a .POK file">Save .POK</button></div>
+    <details class="pkdet"><summary>Text of .POK</summary><textarea id="pkt" class="pkt" rows="5" spellcheck="false" autocomplete="off" placeholder="The .POK text: paste it here (Ctrl+V) or copy it; the table follows" title="Text of the .POK file. What is typed or pasted here goes into the table at once; the table changes this text"></textarea></details>
     <p class="note" id="pkmsg"></p>
+  </div>
+  <div id="pksdlg" class="pksdlg" hidden role="dialog" aria-labelledby="pksttl">
+    <div class="pkdbox">
+      <h3 id="pksttl">Search step 1</h3>
+      <label class="pkfld"><span>Search for</span><select id="pkfor" title="What to look for"><option value="exact">Exact value</option></select></label>
+      <label class="pkfld" id="pkvlab"><span>Value</span><span class="pkpair"><select id="pkop" title="How memory is compared with the value"><option value="=">=</option><option value="<>">&lt;&gt;</option><option value=">=">&gt;=</option><option value=">">&gt;</option><option value="<=">&lt;=</option><option value="<">&lt;</option></select><input id="pkval" placeholder="value (dec, #A0)" spellcheck="false" autocomplete="off" title="Value to look for; decimal, or hex as #A0 / $A0 / 0xA0"></span></label>
+      <label class="pkfld"><span>Type</span><select id="pktype" title="Size of the value (low byte first)"><option value="1">Int 8 (1 byte)</option><option value="2">Int 16 (2 bytes)</option><option value="4">Int 32 (4 bytes)</option></select></label>
+      <label class="pkfld"><span>Range</span><select id="pkrange" title="Where to look"><option value="all">All RAM (every page)</option><option value="z80">Z80 address space as mapped now (#4000-#FFFF)</option><option value="custom">Custom (Z80 addresses)</option></select></label>
+      <div id="pkcust" class="pkfld" hidden><span>From / To</span><span class="pkpair"><input id="pkfrom" value="4000" spellcheck="false" autocomplete="off" title="First address, hex"><input id="pkto" value="FFFF" spellcheck="false" autocomplete="off" title="Last address, hex"></span></div>
+      <label class="pkfld"><span>Address multiple of</span><select id="pkalign" title="Only addresses divisible by this"><option value="1">1 (any)</option><option value="2">2</option><option value="4">4</option></select></label>
+      <div class="pkbtns"><button id="pkcancel">Cancel</button><button id="pkok" class="primary">OK</button></div>
+    </div>
   </div>
 </div>
 <div class="fwin duxwin" id="duxwin" hidden role="dialog" aria-labelledby="dxtitle">
   <header class="fhead"><h2 id="dxtitle">DUX Builder</h2><button id="dxhelpbtn" class="dxhq" title="Help">?</button><button data-close title="Close (Esc)">✕</button></header>
   <div class="body">
     <p class="note dxhelp"><b>1</b> Record, and play so that object moves.<br><b>2</b> Pick, and click object on screen.<br><b>3</b> Choose its color.</p>
-    <div class="ldrow"><button id="dxrec" class="primary" title="Record what program draws. Play meanwhile, so that object is drawn">● Record</button><button id="dxauto" title="A first pass in one button: every moving object gets a color">Auto</button><button id="dxpick" title="Click object on screen: its color is yours then">Pick</button><button id="dxpaint" title="Paint pixels of object: details in their own colors">Paint</button><button id="dxundo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button><button id="dxredo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button><button id="dxclear" title="Forget recording and objects">Clear</button><button id="dxall" title="Clear everything: recording, objects, loaded dux and its colors (ZX picture again)">Clear all</button></div>
+    <div class="ldrow"><button id="dxrec" class="primary" title="Record what program draws. Play meanwhile, so that object is drawn">● Record</button><button id="dxauto" title="A first pass in one button: every moving object gets a color (not where the game colors itself with attributes)">Auto</button><button id="dxpick" title="Click object on screen: its color is yours then">Pick</button><button id="dxpaint" title="Paint pixels of object: details in their own colors">Paint</button><button id="dxundo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button><button id="dxredo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button><button id="dxclear" title="Forget recording and objects">Clear</button><button id="dxall" title="Clear everything: recording, objects, loaded dux and its colors (ZX picture again)">Clear all</button></div>
     <div class="dxstat dxdim" id="dxstat"></div>
     <div class="ldrow dxpr" id="dxpr" hidden><label class="dxbr">Brush <input type="color" id="dxbrush" value="#ff0000" title="Color of brush"></label><select id="dxtool" title="Pixel: drag over pixels. Fill object: all pixels of clicked sprite. Fill layer: all pixels drawn from the same graphics as clicked one (a sprite apart from background of one routine). Rectangle: drag a frame. Erase: back to program's own color. Pipette: take color from screen"><option value="pixel">Pixel</option><option value="fill">Fill object</option><option value="layer">Fill layer</option><option value="rect">Rectangle</option><option value="erase">Erase</option><option value="drop">Pipette</option></select><span class="dxsw" id="dxsw"></span><span class="dxdim" id="dxpmsg"></span></div>
     <div class="dximph" id="dximph" hidden></div>
