@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261205114418">
+<meta name="build" content="20261206114018">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -1582,6 +1582,17 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
               <option value="text64" title="Text of 4×8 letters (64 a line: press, text viewers) recognized and drawn with 8×16 letters: easier to read. Only text lines where at least half of letters are known: other text (5-dot letters: QC panels) and pictures stay as they are, so it can stay on. Wherever picture is ZX screen (ATM, Evo, Profi, GMX in their ZX mode too; not TS-Conf, Sprinter, SAM Coupé, Next)">Anti-Text64</option>
               <option value="text42" title="The same for text of 6×8 letters (42 a line), drawn 8×16. Known letters: font of 48K ROM and 8×8 font of UnrealSpeccy (Latin, Cyrillic) cut to 6 columns, as 42-column print routines do; text in other fonts stays as it is">Anti-Text42</option>
             </select>
+            <label for="absel">Attribute blend</label>
+            <span style="display:flex;gap:8px;align-items:center;min-width:0">
+              <select id="absel" data-pop-class="cmpop" title="Colors of paper of neighbour attribute cells run into each other across the edge of cells (ink does not change). Standard ZX screen only; off while Anti-Text is on">
+                <option value="0">Off</option>
+                <option value="1" title="Linear ramp across the edge of two cells, in blocks of 2×2 cells: corners are mixed of four">Linear</option>
+                <option value="2" title="The same with a smooth ramp (soft ends)">Smooth</option>
+                <option value="3" title="Only along the line (left and right neighbours): colors bleed sideways, as on a TV">Along the line</option>
+              </select>
+              <input type="range" id="abdepth" min="0" max="100" step="5" value="30" style="flex:1;min-width:60px" title="Depth: how much of a cell (8 dots) a ramp takes on each side of an edge, in percent (30 = 2.4 dots)">
+              <span id="abval" style="min-width:3em;text-align:right">30%</span>
+            </span>
           </div>
           <div class="optcol vidhide">
             <label class="chk" title="Menu bar and frame of emulator window (~ = Shift + `); corner icons, MHz and FPS, OVL / AF and touch mouse buttons hide too: a click or a tap along top or bottom of screen shows them for 2 s"><input type="checkbox" id="vidbare"> Hide Menu Bar (~)</label>
@@ -1647,6 +1658,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
           <tr><td>Off</td><td>pixels as they are</td></tr>
           <tr><td>Smooth</td><td>browser's smoothing when picture is scaled</td></tr>
           <tr><td>Scanlines</td><td>dark lines between lines of picture</td></tr>
+          <tr><td>Attribute blend</td><td>Options / Video, its own row (not one of the filters: it works together with them). Colors of <b>paper</b> of neighbour attribute cells run into each other across the edge of cells; ink does not change. A ramp is built in blocks of 2×2 cells (corners are mixed of four): <b>Linear</b>, <b>Smooth</b> (soft ends), <b>Along the line</b> (left and right neighbours only, as colors bleed on a TV). The slider is depth: how much of a cell (8 dots) a ramp takes on each side of an edge (default 30% = 2.4 dots; at the edge colors are half and half). Standard ZX screen only (not ATM / Profi hi-res, TS-Conf, SAM, Next, Sprinter, ULAX view); off while Anti-Text is on</td></tr>
           <tr><td>CRT</td><td>a TV tube: slightly curved screen, soft beam lines (wider where brighter), colors blurred a little across, phosphor mask on a big screen, darker corners</td></tr>
           <tr><td>CRT shadow mask</td><td>CRT with phosphor as dots of red, green and blue (every second row shifted by half a dot), as on a computer monitor or a color TV</td></tr>
           <tr><td>CRT slot mask</td><td>CRT with phosphor as stripes cut by slots (slots of next stripes shifted by half), as on many TV tubes. Both masks show on a big screen (2.5 and more pixels a ZX pixel), as CRT one</td></tr>
@@ -1826,7 +1838,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
       <tr><td>Server ROMs</td><td>rom/&lt;name&gt;.zip (or rom/&lt;name&gt;.rom); parts for ROM sets: rom/roms.json</td></tr>
     </table>
     <h4>MIDI</h4>
-    <p>MIDI players (device is set in player) send notes by one of two ways, both are emulated: ShamaZX interface (bytes to port #A0CF, #A1CF is status; bit 6 busy: never busy here) and serial line of AY register 14, bit 2 (31250 baud, as MIDI out of ZX Spectrum 128; AY of TurboSound too). Options → Sound → ZXBUS: MIDI device (Auto: both), output (Built-in synth: simple waveforms, drums by noise, no sound bank; Web MIDI port: first MIDI output of computer, Chrome / Edge) and volume. Machine reset stops notes.</p>
+    <p>MIDI players (device is set in player) send notes by one of two ways, both are emulated: ShamaZX interface (bytes to port #A0CF, #A1CF is status; bit 6 busy: never busy here) and serial line of AY register 14, bit 2 (31250 baud, as MIDI out of ZX Spectrum 128; AY of TurboSound too). Options → Sound → MIDI: MIDI device (Auto: both), output (Built-in synth: simple waveforms, drums by noise, no sound bank; Web MIDI port: first MIDI output of computer, Chrome / Edge) and volume. Machine reset stops notes.</p>
     <h4>MoonSound INT</h4>
     <p>Players of MSX music (OPL4) keep tempo at 60 Hz, while ZX frame INT is 50 Hz. Options → Sound → MoonSound INT (also Options → ULA) sets where their INT comes from:</p>
     <table class="keys">
