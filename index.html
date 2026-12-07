@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261207071447">
+<meta name="build" content="20261207162524">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -402,15 +402,15 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 .gfxbar .chk input { width: 14px; height: 14px; }
 .gfxmain { flex: 1 1 auto; min-height: 0; display: flex; background: #000; }
 .gfxview { flex: 1 1 auto; min-width: 0; display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; touch-action: none; }
-:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz { position: absolute; z-index: 3; touch-action: none; }
-:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.n { top: 0; left: 8px; right: 8px; height: 5px; cursor: ns-resize; }
-:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.s { bottom: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
-:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.e { right: 0; top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
-:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.w { left: 0; top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
-:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.ne { top: 0; right: 0; width: 10px; height: 10px; cursor: nesw-resize; }
-:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.sw { bottom: 0; left: 0; width: 10px; height: 10px; cursor: nesw-resize; }
-:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.nw { top: 0; left: 0; width: 10px; height: 10px; cursor: nwse-resize; }
-:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.se { bottom: 0; right: 0; width: 14px; height: 14px; cursor: nwse-resize;
+:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz { position: absolute; z-index: 3; touch-action: none; }
+:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.n { top: 0; left: 8px; right: 8px; height: 5px; cursor: ns-resize; }
+:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.s { bottom: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
+:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.e { right: 0; top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
+:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.w { left: 0; top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
+:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.ne { top: 0; right: 0; width: 10px; height: 10px; cursor: nesw-resize; }
+:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.sw { bottom: 0; left: 0; width: 10px; height: 10px; cursor: nesw-resize; }
+:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.nw { top: 0; left: 0; width: 10px; height: 10px; cursor: nwse-resize; }
+:is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.se { bottom: 0; right: 0; width: 14px; height: 14px; cursor: nwse-resize;
   background: linear-gradient(135deg, transparent 55%, var(--dim) 55%, var(--dim) 62%, transparent 62%, transparent 72%, var(--dim) 72%, var(--dim) 79%, transparent 79%); opacity: .7; }
 .gfxview canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; outline: none; cursor: grab; }
 .gfxcw { position: relative; flex: none; margin-right: auto; padding-right: 10px; align-self: flex-start; }
@@ -418,8 +418,8 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 @media (pointer: coarse) { /* fingers: wider grips for picture edge and window edges */
   .gfxcw { padding-right: 26px; }
   .gfxedge { width: 26px; }
-  :is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.e, :is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.w { width: 16px; } :is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.s { height: 14px; }
-  :is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.se, :is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #pokwin, #dxhelp, #pkhelp) .rz.sw { width: 26px; height: 26px; }
+  :is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.e, :is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.w { width: 16px; } :is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #pkhelp) .rz.s { height: 14px; }
+  :is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.se, :is(.gfxwin, #fvwin, #fewin, #fcwin, #chwin, #dgawin, #duxwin, #dxmwin, #pokwin, #dxhelp, #dxmhelp, #pkhelp) .rz.sw { width: 26px; height: 26px; }
 }
 .gfxedge::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--accent); opacity: .75; }
 .gfxedge:hover::before, .gfxedge.drag::before { width: 2px; opacity: 1; }
@@ -438,7 +438,7 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 #hdds .hddgeo, #sdgeo, #sd2geo, #sdtgeo { padding-right: 0; }
 #dmnote:empty, #gknote:empty { display: none; }
 #gkgeo { display: flex; align-items: center; gap: 10px; } #gkgeo > label { white-space: nowrap; } .gkline { display: flex; align-items: center; gap: 10px; min-width: 0; } .gkline .usel { flex: 0 0 84px; width: 84px; height: 32px; } .gkline label { margin-left: 22px; white-space: nowrap; } #gkbox h3 { display: flex; align-items: center; } #gkfw { width: 78px; height: 24px; margin-left: 8px; padding: 0 4px; font-size: 12px; } .gkbtns { display: flex; gap: 4px; margin-left: auto; } .gkbtns button { width: 30px; height: 24px; padding: 0; font-size: 11px; line-height: 1; } .gkline input { flex: 0 0 76px; width: 76px; height: 32px; box-sizing: border-box; padding: 0 8px; text-align: right; font: inherit; }
-.applybar { display: flex; align-items: center; gap: 10px; margin: 6px 4px 2px; } .applybar span { flex: 1; font-size: 11px; line-height: 1.4em; color: var(--accent); }
+.applybar { display: flex; align-items: center; gap: 10px; margin: 6px 4px 2px; } .applybar[hidden] { display: none; } .applybar:has(> button:only-child) { justify-content: flex-end; } .applybar span { flex: 1; font-size: 11px; line-height: 1.4em; color: var(--accent); }
 .hddwarn { min-height: 1.4em; margin: 2px 4px 0; font-size: 11px; line-height: 1.4em; color: var(--accent); }
 #sdgeo .sz, #sd2geo .sz, #sdtgeo .sz { min-width: 80px; color: var(--dim); } #sdtgeo .sz { text-align: right; padding-right: 2px; }
 #sdcard.off .dl, #sdcard.off .dname { opacity: .5; }
@@ -690,6 +690,11 @@ canvas.dxpicking { cursor: crosshair; touch-action: none; }
 .duxwin .dxbr { display: inline-flex; align-items: center; gap: 6px; }
 .duxwin .dxbr input { width: 34px; height: 24px; padding: 0; border: 1px solid var(--line); background: none; }
 .duxwin .fhead .dxhq, .pokwin .fhead .dxhq { margin-left: auto; padding: 1px 7px; font-size: 12px; } .duxwin .fhead .dxhq + [data-close], .pokwin .fhead .dxhq + [data-close] { margin-left: 4px; }
+.duxwin .fhead #dxmbtn { margin-left: auto; padding: 1px 7px; font-size: 12px; } .duxwin .fhead #dxmbtn + .dxhq { margin-left: 4px; }
+#dxmwin .ldrow { flex-wrap: wrap; gap: 6px 10px; align-items: center; } #dxmwin .ldrow + .ldrow { margin-top: 0; } #dxmwin label { display: inline-flex; flex-direction: row; align-items: center; gap: 5px; white-space: nowrap; }
+#dxmwin select { width: auto; flex: none; max-width: 100%; } #dxmwin input[type=number] { width: 4.4em; height: 26px; box-sizing: border-box; padding: 2px 6px; text-align: right; } #dxmwin #dxmaddr { width: 4.6em; height: 26px; box-sizing: border-box; padding: 2px 6px; font: 13px ui-monospace, Consolas, monospace; text-transform: uppercase; }
+#dxmwin .dxmnav { display: inline-flex; gap: 3px; margin-left: auto; } #dxmwin .dxmnav button { padding: 2px 8px; } #dxmwin #dxmall { margin-left: auto; } #dxmwin .dxbr input { width: 34px; height: 24px; padding: 0; border: 1px solid var(--line); background: none; }
+#dxmwin .dxsw { order: 0; flex: none; } #dxmwin { min-height: 240px; } #dxmwin > .body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; } #dxmwin .dxmwrap { flex: 1; min-height: 120px; overflow: auto; } #dxmwin .dxmwrap canvas { display: block; max-width: none; outline: none; }
 .duxwin .dxopts { gap: 4px; }
   .duxwin .dxopts button { padding-left: 6px; padding-right: 6px; }
   @media (max-width: 480px) { .duxwin .dxopts { gap: 3px; } .duxwin .dxopts button { padding-left: 4px; padding-right: 4px; font-size: 12px; } .duxwin .dxopts .chk { font-size: 12px; gap: 2px; } }
@@ -761,7 +766,7 @@ table.keys.k13 td:first-child { width: 13ch; } table.keys.k15 td:first-child { w
 #ziplist button { text-align: left; font-family: ui-monospace, Consolas, monospace; }
 /* debugger: floating, draggable window */
 #dbgwin { position: fixed; left: 0; top: 0; z-index: 8; background: #000; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.6); line-height: 0; }
-#dbgwin[hidden], #dbghelp[hidden], #dgahelp[hidden], #gfxhelp[hidden], #pfhelp[hidden], #dxhelp[hidden], #pkhelp[hidden], #rahelp[hidden], #ldhelp[hidden], #svhelp[hidden], #fchelp[hidden], #mainhelp[hidden], #fcwin[hidden], #sysinfo[hidden], #restwin[hidden] { display: none; }
+#dbgwin[hidden], #dbghelp[hidden], #dgahelp[hidden], #gfxhelp[hidden], #pfhelp[hidden], #dxhelp[hidden], #dxmhelp[hidden], #pkhelp[hidden], #rahelp[hidden], #ldhelp[hidden], #svhelp[hidden], #fchelp[hidden], #mainhelp[hidden], #fcwin[hidden], #sysinfo[hidden], #restwin[hidden] { display: none; }
 #restwin { position: fixed; left: 0; top: 0; z-index: 9; width: min(440px, calc(100vw - 8px)); display: flex; flex-direction: column;
   background: var(--bg); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
 #restwin .dbghead { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 4px 0 10px; background: var(--panel); border-bottom: 1px solid var(--line); cursor: move; touch-action: none; user-select: none; font-size: 13px; color: var(--dim); }
@@ -1018,14 +1023,14 @@ select.usel-src { display: none !important; }
 #fvbody.wrap:not(.hex), #fetext.wrap { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; } /* by words; a word longer than line: where it must */
 .fvbar .fvwrap { height: 24px; padding: 0 8px; font-size: 12px; }
 .fvbar .fvwrap[hidden] { display: none; }
-#dbgwin .dbghead, #dbghelp .dbghead, #dgahelp .dbghead, #gfxhelp .dbghead, #pfhelp .dbghead, #dxhelp .dbghead, #pkhelp .dbghead, #rahelp .dbghead, #ldhelp .dbghead, #svhelp .dbghead, #fchelp .dbghead, #mainhelp .dbghead, #sysinfo .dbghead { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 4px 0 10px; background: var(--panel); border-bottom: 1px solid var(--line); cursor: move; touch-action: none; user-select: none; line-height: normal; font-size: 13px; color: var(--dim); }
-#dbgwin .dbghead span, #dbghelp .dbghead span, #dgahelp .dbghead span, #gfxhelp .dbghead span, #pfhelp .dbghead span, #dxhelp .dbghead span, #pkhelp .dbghead span, #rahelp .dbghead span, #ldhelp .dbghead span, #svhelp .dbghead span, #fchelp .dbghead span, #mainhelp .dbghead span, #sysinfo .dbghead span { flex: 1; }
-#dbgwin .dbghead button, #dbghelp .dbghead button, #dgahelp .dbghead button, #gfxhelp .dbghead button, #pfhelp .dbghead button, #dxhelp .dbghead button, #pkhelp .dbghead button, #rahelp .dbghead button, #ldhelp .dbghead button, #svhelp .dbghead button, #fchelp .dbghead button, #mainhelp .dbghead button, #sysinfo .dbghead button { padding: 1px 7px; font-size: 12px; cursor: pointer; }
-:is(#dbghelp, #dgahelp, #gfxhelp, #mainhelp, #sysinfo, #pfhelp, #dxhelp, #pkhelp, #rahelp, #ldhelp, #svhelp, #fchelp) { position: fixed; left: 0; top: 0; z-index: 9; width: min(400px, calc(100vw - 8px)); height: min(480px, calc(100vh - 16px)); display: flex; flex-direction: column;
+#dbgwin .dbghead, #dbghelp .dbghead, #dgahelp .dbghead, #gfxhelp .dbghead, #pfhelp .dbghead, #dxhelp .dbghead, #dxmhelp .dbghead, #pkhelp .dbghead, #rahelp .dbghead, #ldhelp .dbghead, #svhelp .dbghead, #fchelp .dbghead, #mainhelp .dbghead, #sysinfo .dbghead { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 4px 0 10px; background: var(--panel); border-bottom: 1px solid var(--line); cursor: move; touch-action: none; user-select: none; line-height: normal; font-size: 13px; color: var(--dim); }
+#dbgwin .dbghead span, #dbghelp .dbghead span, #dgahelp .dbghead span, #gfxhelp .dbghead span, #pfhelp .dbghead span, #dxhelp .dbghead span, #dxmhelp .dbghead span, #pkhelp .dbghead span, #rahelp .dbghead span, #ldhelp .dbghead span, #svhelp .dbghead span, #fchelp .dbghead span, #mainhelp .dbghead span, #sysinfo .dbghead span { flex: 1; }
+#dbgwin .dbghead button, #dbghelp .dbghead button, #dgahelp .dbghead button, #gfxhelp .dbghead button, #pfhelp .dbghead button, #dxhelp .dbghead button, #dxmhelp .dbghead button, #pkhelp .dbghead button, #rahelp .dbghead button, #ldhelp .dbghead button, #svhelp .dbghead button, #fchelp .dbghead button, #mainhelp .dbghead button, #sysinfo .dbghead button { padding: 1px 7px; font-size: 12px; cursor: pointer; }
+:is(#dbghelp, #dgahelp, #gfxhelp, #mainhelp, #sysinfo, #pfhelp, #dxhelp, #dxmhelp, #pkhelp, #rahelp, #ldhelp, #svhelp, #fchelp) { position: fixed; left: 0; top: 0; z-index: 9; width: min(400px, calc(100vw - 8px)); height: min(480px, calc(100vh - 16px)); display: flex; flex-direction: column;
   background: var(--bg); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
-:is(#dbghelp, #dgahelp, #gfxhelp, #mainhelp, #sysinfo, #pfhelp, #dxhelp, #pkhelp, #rahelp, #ldhelp, #svhelp, #fchelp) .hbody { flex: 1; overflow-y: auto; padding: 6px 12px 10px; font-size: 12px; line-height: 1.35; }
-:is(#dbghelp, #dgahelp, #gfxhelp, #mainhelp, #pfhelp, #dxhelp, #pkhelp, #rahelp, #ldhelp, #svhelp, #fchelp) p { margin: 4px 0 8px; color: var(--dim); }
-:is(#dbghelp, #dgahelp, #gfxhelp, #pfhelp, #dxhelp, #pkhelp, #rahelp, #ldhelp, #svhelp, #fchelp) h4 { margin: 12px 0 2px; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+:is(#dbghelp, #dgahelp, #gfxhelp, #mainhelp, #sysinfo, #pfhelp, #dxhelp, #dxmhelp, #pkhelp, #rahelp, #ldhelp, #svhelp, #fchelp) .hbody { flex: 1; overflow-y: auto; padding: 6px 12px 10px; font-size: 12px; line-height: 1.35; }
+:is(#dbghelp, #dgahelp, #gfxhelp, #mainhelp, #pfhelp, #dxhelp, #dxmhelp, #pkhelp, #rahelp, #ldhelp, #svhelp, #fchelp) p { margin: 4px 0 8px; color: var(--dim); }
+:is(#dbghelp, #dgahelp, #gfxhelp, #pfhelp, #dxhelp, #dxmhelp, #pkhelp, #rahelp, #ldhelp, #svhelp, #fchelp) h4 { margin: 12px 0 2px; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
 :is(#dbghelp, #dgahelp, #gfxhelp) h5 { margin: 6px 0 2px; font-size: 12px; color: var(--text); font-weight: 600; }
 :is(#dbghelp, #dgahelp, #gfxhelp, #fchelp) dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; margin: 0; }
 :is(#dbghelp, #dgahelp, #gfxhelp, #fchelp) dt { font-family: ui-monospace, Consolas, monospace; color: var(--accent); white-space: nowrap; }
@@ -1043,12 +1048,12 @@ select.usel-src { display: none !important; }
 #perfwin .dbghead b { font: 11px ui-monospace, Consolas, monospace; color: var(--dim); font-weight: 400; }
 #perfwin .dbghead button { padding: 1px 7px; font-size: 12px; cursor: pointer; }
 #pfhelp { width: min(300px, calc(100vw - 8px)); }
-#dxhelp, #pkhelp { width: min(420px, calc(100vw - 8px)); }
+#dxhelp, #dxmhelp, #pkhelp { width: min(420px, calc(100vw - 8px)); }
 #rahelp, #ldhelp, #svhelp { width: min(420px, calc(100vw - 8px)); }
 #ldhelp table.keys, #svhelp table.keys { font-size: 12px; }
 #rahelp .dbghead, #ldhelp .dbghead, #svhelp .dbghead { cursor: default; }
 #rahelp table.keys td:first-child { white-space: nowrap; vertical-align: top; }
-#pfhelp .dbghead, #dxhelp .dbghead, #pkhelp .dbghead { cursor: default; }
+#pfhelp .dbghead, #dxhelp .dbghead, #dxmhelp .dbghead, #pkhelp .dbghead { cursor: default; }
 .pfgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; }
 .pft { background: #0e1013; border: 1px solid #1f232a; border-radius: 6px; padding: 6px 8px 5px; min-width: 0; }
 .pft .h { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
@@ -1373,9 +1378,9 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
           <input type="file" id="sd2file" accept=".img,.vhd,.zip,.sd" hidden>
         </div>
         <div class="card" id="dmbox">
-          <h3>DivMMC <span class="h3n" id="dmfwname"></span></h3>
+          <h3>DivMMC</h3>
           <label class="chk" title="DivMMC on Pentagon, ZX Spectrum 48K / 128K / +2 / +2A / +3, Scorpion: the interface with the firmware chosen below in its 8K ROM, 128K of RAM, its own card (MMC) next to Z-Controller's: two cards at once. Automap at RST 0 / 8 / #38, #66, #04C6, #0562 and #3D00..#3DFF (the firmware returns from ROM through #3DFD: TR-DOS entry of Beta 128 is off), paged out at #1FF8. Ports #E3, #E7 (bit 0: its card), #EB. A change is made by the button below: the machine restarts"><input type="checkbox" id="dmon">DivMMC</label>
-          <div class="gkline"><label for="dmfw" title="The ROM of the interface: a list of the site (rom/divmmc.json), a file of yours (8K, .rom / .bin or a ZIP with it) or none (the interface with no firmware: its RAM and card ports only)">Firmware</label><select data-pop-class="cmpop" id="dmfw"></select></div>
+          <div class="optgrid hddgrid"><label for="dmfw" title="The ROM of the interface: a list of the site (rom/divmmc.json), a file of yours (8K, .rom / .bin or a ZIP with it) or none (the interface with no firmware: its RAM and card ports only)">Firmware</label><select data-pop-class="cmpop" id="dmfw"></select></div>
           <input type="file" id="dmfwfile" accept=".rom,.bin,.zip" hidden>
           <div class="drive" id="sd2card"><span class="dl" title="SD card of DivMMC">MMC:</span><span class="dname">— empty —</span>
             <button class="ins" title="Mount an SD card image for DivMMC (.img, .vhd or a ZIP with it)">Insert</button>
@@ -1384,7 +1389,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
             <label title="Read only: writes are dropped"><input type="checkbox" class="wp">RO</label></div>
           <div class="hddgeo" id="sd2geo"><span class="sz"></span> <select data-pop-class="cmpop" class="srv" title="Mount an image from server (sd/sd.json; esxDOS boots from a card with its SYS folder)"></select></div>
           <p class="hddwarn" id="dmnote"></p>
-          <div class="applybar" id="dmapply" hidden><span id="dmapplytxt"></span><button id="dmapplybtn" class="primary">Apply and restart</button></div>
+          <div class="applybar" id="dmapply" hidden><button id="dmapplybtn" class="primary">Apply and restart</button></div>
         </div>
         <div class="card" id="gkbox">
           <h3>Gotek <span class="h3n">FlashFloppy</span><select id="gkfw" title="FlashFloppy version: 3.42 sorts slots by whole name; 3.44m1 (and master) by name up to dot, then extension (GAME.TRD before GAME 2.TRD). Its version string goes to Direct Access status (FF-v3.42 / FF-v3.44m1). A change is made by the button below: Gotek starts again"><option value="342">3.42</option><option value="344">3.44m1</option></select><span class="gkbtns"><button id="gkprev" title="Gotek button: image before">◀</button><button id="gksel" title="Gotek button: mount image again (after an error)">●</button><button id="gknext" title="Gotek button: image after">▶</button></span></h3>
@@ -1594,6 +1599,8 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
                 <option value="1" title="Linear ramp across the edge of two cells, in blocks of 2×2 cells: corners are mixed of four">Linear</option>
                 <option value="2" title="The same with a smooth ramp (soft ends)">Smooth</option>
                 <option value="3" title="Only along the line (left and right neighbours): colors bleed sideways, as on a TV">Along the line</option>
+                <option value="4" title="Ink and paper both: a dot takes colors of the neighbour cell's dots of its own kind (ink with ink, paper with paper): a line, a sprite or a letter crossing the edge of cells changes color smoothly, contours (ink next to paper) stay sharp">Ink + Paper</option>
+                <option value="5" title="The same as Ink + Paper, but the brightness of every dot stays: only hue and saturation run across the edge (no ghost of a bright cell next to a dim one)">Ink + Paper, keep brightness</option>
               </select>
               <input type="range" id="abdepth" min="0" max="100" step="5" value="30" style="flex:1;min-width:60px" title="Depth: how much of a cell (8 dots) a ramp takes on each side of an edge, in percent (30 = 2.4 dots)">
               <span id="abval" style="min-width:3em;text-align:right">30%</span>
@@ -1926,6 +1933,18 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
     <h4>All routines, Reach</h4><p>List for experts: every routine found, with its colors by hand. Reach is how many bytes around a drawing instruction get color settings; leave it at 24 unless a color leaks or does not reach.</p>
     <h4>Limits</h4><p>Colors are set where program draws, so an object that is drawn by very routine that draws background takes background with it. A sprite drawn shifted by a loop or a table, by PUSH, or by instructions Builder does not know, may only be colored plainly. Paint works through a buffer too (a sprite is drawn into memory, then copied to screen): the sprite routine behind the copy is found. When Auto finds nothing else, it colors the object that walks far over the recording and is drawn by routines of one small box (the one the player controls); walk it around in the recording. A game that sets its own attribute (a white cell) under a colored object would hide colors of pixels around: Auto turns off those attribute writes in the object's cells. It does not color what a game rebuilds every frame (graphics unpacked again and again into a work area, flipped by a table lookup): there colors are lost at once, color of such an object by Pick instead. Save dux often.</p>
     <div id="dxchecks"></div>
+  </div>
+</div>
+<div id="dxmhelp" hidden role="dialog" aria-label="DUX Manual help">
+  <div class="dbghead fhead"><span>DUX Manual help</span><button id="dxmhelpclose" title="Close">✕</button></div>
+  <div class="hbody">
+    <p>Paint colors by hand. Result goes to Builder dux: Apply, Save, Undo work as there.</p>
+    <h4>Views</h4><p><b>Sheet</b>: memory as sprites. <b>Zoom</b>: piece of game picture, magnified. Click on screen, then a point of the game picture. Mouse wheel on picture: zoom.</p>
+    <h4>Sheet</h4><p>Addr: first byte (hex). Page: for C000-FFFF. Bytes wide, Rows, Frames: size of sprite. Order: column by column or row by row. Mask: mask byte before or after graphics. Frame: bytes between frames (0 = width x rows). ⏮ ◀ ▶ ⏭ browse memory: sprites look right when size is right. Found places (after Click on screen): choose one, As sheet.</p>
+    <h4>Tools</h4><p>Pixel: drag. Fill: joined pixels of one color. Erase: back to game color. Alt+click: pipette (take color). Ctrl+Z, Ctrl+Y: undo, redo. Only lit pixels get color; paper is game's.</p>
+    <h4>Frame to all</h4><p>Sheet with several frames of one sprite: click a frame (yellow border), paint it, press Frame to all. Colors of its pixels are copied to same pixels of all other frames. Not for Zoom.</p>
+    <h4>Redrawn pictures</h4><p>Game draws room again: Record in Builder first, play through screens, then paint. Painted pixel stays when same graphics is drawn again; other room gets no color. Frames of animation: paint each.</p>
+    <h4>Limits</h4><p>Sprite drawn by shifts: color may not follow, only picture itself is colored. Message under picture says where color goes.</p>
   </div>
 </div>
 <div id="pkhelp" hidden role="dialog" aria-label="Poke Finder help">
@@ -2359,7 +2378,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
 <script>
 // scripts: js/js.zip (one file, deflate; unpacked here, run in this order); without it files of js/ one by one
 (function () {
-  var JS = ['wasi_fs', 'scancodes', 'unzip', 'vkbd', 'asyncify', 'gfx', 'glfx', 'usel', 'fcmd', 'dbga', 'rzx', 'duxb', 'app'];
+  var JS = ['wasi_fs', 'scancodes', 'unzip', 'vkbd', 'asyncify', 'gfx', 'glfx', 'usel', 'fcmd', 'dbga', 'rzx', 'duxb', 'duxm', 'app'];
   var m = document.querySelector('meta[name="build"]'), v = m ? '?v=' + m.content : '';
   function run(name, text) { var s = document.createElement('script'); s.text = text + '\n//# sourceURL=js/' + name + '.js'; document.body.appendChild(s); }
   function loose(i) { // js/*.js
