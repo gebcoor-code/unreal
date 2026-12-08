@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261208074736">
+<meta name="build" content="20261208173704">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -694,7 +694,7 @@ canvas.dxpicking { cursor: crosshair; touch-action: none; }
 #dxmwin .ldrow { flex-wrap: wrap; gap: 6px 10px; align-items: center; } #dxmwin .ldrow + .ldrow { margin-top: 0; } #dxmwin label { display: inline-flex; flex-direction: row; align-items: center; gap: 5px; white-space: nowrap; }
 #dxmwin select { width: auto; flex: none; max-width: 100%; } #dxmwin input[type=number] { width: 4.4em; height: 26px; box-sizing: border-box; padding: 2px 6px; text-align: right; } #dxmwin #dxmaddr { width: 4.6em; height: 26px; box-sizing: border-box; padding: 2px 6px; font: 13px ui-monospace, Consolas, monospace; text-transform: uppercase; }
 #dxmwin .dxmnav { display: inline-flex; gap: 3px; margin-left: auto; } #dxmwin .dxmnav button { padding: 2px 8px; } #dxmwin #dxmall { margin-left: auto; } #dxmwin .dxbr input { width: 34px; height: 24px; padding: 0; border: 1px solid var(--line); background: none; }
-#dxmwin .dxmwrap canvas, canvas.dxpicking { cursor: crosshair; } #dxmwin .dxmwrap canvas.dxmalt, canvas.dxpicking.dxmalt { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><path d='M4 28l3-8 12-12 5 5-12 12z' fill='%23fff' stroke='%23000' stroke-width='1.5'/><path d='M19 8l3-3a3 3 0 0 1 5 5l-3 3z' fill='%23fff' stroke='%23000' stroke-width='1.5'/></svg>") 4 28, crosshair; }
+canvas.dxpicking { cursor: crosshair; } #dxmwin .dxmwrap canvas { cursor: grab; touch-action: none; } #dxmwin .dxmwrap canvas.dxmpan { cursor: grabbing; } #dxmwin .dxmwrap canvas.dxmdraw { cursor: crosshair; } #dxmwin .dxmwrap canvas.dxmalt, canvas.dxpicking.dxmalt { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><path d='M4 28l3-8 12-12 5 5-12 12z' fill='%23fff' stroke='%23000' stroke-width='1.5'/><path d='M19 8l3-3a3 3 0 0 1 5 5l-3 3z' fill='%23fff' stroke='%23000' stroke-width='1.5'/></svg>") 4 28, crosshair; }
 #dxmwin .dxsw { order: 0; flex: none; } #dxmwin { min-height: 240px; } #dxmwin > .body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; } #dxmwin .dxmwrap { flex: 1; min-height: 120px; overflow: auto; } #dxmwin .dxmwrap canvas { display: block; max-width: none; outline: none; }
 .duxwin .dxopts { gap: 4px; }
   .duxwin .dxopts button { padding-left: 6px; padding-right: 6px; }
@@ -1940,12 +1940,13 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
   <div class="dbghead fhead"><span>DUX Manual help</span><button id="dxmhelpclose" title="Close">✕</button></div>
   <div class="hbody">
     <p>Paint colors by hand. Result goes to Builder dux: Apply, Save, Undo work as there.</p>
-    <h4>Views</h4><p><b>Sheet</b>: memory as sprites. <b>Zoom</b>: piece of game picture, magnified. Click on screen, then a point of the game picture. Mouse wheel on picture: zoom.</p>
+    <h4>Views</h4><p><b>Sheet</b>: memory as sprites. <b>Zoom</b>: piece of game picture, magnified. Mouse wheel on picture: zoom.</p>
+    <h4>Find sprite</h4><p>1 <b>Record</b>, play so that object moves. 2 <b>Click on screen</b>: game stops, click the sprite. Sheet opens on its frames (yellow = clicked). Other layouts that fit: list next to Click on screen. Click on screen is off until Record is on (the Zoom view needs no record: it only stops the game and moves the window to the clicked point). <b>Pause</b>/<b>Run</b>: stop or run game. <b>Stream</b> (Sheet): all frames in one block, one under another, addresses on the left; scroll with the mouse, resize the window. If Wide is right, sprites go one under another; if not, the picture is skewed but any pixel can still be painted. Painted pixel is on the screen at once and goes with the sprite when it moves.</p><h4>Mouse in Zoom and Sheet</h4><p>Plain drag scrolls: in Zoom it moves the window over the picture; in Sheet up/down moves along the memory, left/right by a column of 8 pixels (round the sprite). <b>Ctrl</b>+drag paints with the current tool (Pixel, Fill...). <b>Alt</b>+click takes a color.</p>
     <h4>Sheet</h4><p>Addr: first byte (hex). Page: for C000-FFFF. Bytes wide, Rows, Frames: size of sprite. Order: column by column or row by row. Mask: mask byte before or after graphics. Frame: bytes between frames (0 = width x rows). ⏮ ◀ ▶ ⏭ browse memory: sprites look right when size is right. Found places (after Click on screen): choose one, As sheet.</p>
     <h4>Tools</h4><p>Pixel: drag. Fill: joined pixels of one color. Erase: back to game color. Alt+click: pipette (take color). Ctrl+Z, Ctrl+Y: undo, redo. Only lit pixels get color; paper is game's.</p>
     <h4>Frame to all</h4><p>Sheet with several frames of one sprite: click a frame (yellow border), paint it, press Frame to all. Colors of its pixels are copied to same pixels of all other frames. Not for Zoom.</p>
     <h4>Redrawn pictures</h4><p>Game draws room again: Record in Builder first, play through screens, then paint. Painted pixel stays when same graphics is drawn again; other room gets no color. Frames of animation: paint each.</p>
-    <h4>Limits</h4><p>Sprite drawn by shifts: color may not follow, only picture itself is colored. Message under picture says where color goes.</p>
+    <h4>Limits</h4><p>Object with own colors (own .dux): they stay as they are, painted pixel is added. Object colored by Auto: its colors are copied into pixels first, then painted pixel is added. Only the clicked frame is painted: use Frame to all for others. Message under picture says where color goes.</p>
   </div>
 </div>
 <div id="pkhelp" hidden role="dialog" aria-label="Poke Finder help">
