@@ -10,6 +10,7 @@
  { "name": "Moon Music (MoonSound)", "run": "?model=atm710&fdd=a:trd/moonmusic_1.zip&run=MoonMus1", "tag": "ZX" }, 
  { "name": "Moon Wolf (MoonSound)", "run": "?model=atm710&fdd=a:trd/moonwolf.zip&run=MoonWolf", "tag": "ZX" },  
  { "name": "eTunes 7 (SSA 1099)", "run": "?model=pentagon&ram=512&fdd=a:trd/etunes_07.zip&run=ETUNES-7", "tag": "ZX" },   
+ { "name": "Doom Next", "run": "?model=specnext&sd=trd/DoomNext_UV.zip&run=doom/DoomNext_UV.nex", "tag": "NEX" }, 
  { "name": "Honey Commander 4.00", "run": "?model=atm710&fdd=a:trd/Honey%20Commander%204.00%20(OHG)%20(ATM710).zip&autorun=1&press=0", "tag": "ZX" },
  { "name": "Square Head (RU) (1996)", "run": "?model=atm710&fdd=a:trd/Square%20Head%20(RU)%20(1996).zip&autorun=1&press=0&xt=1", "tag": "ZX" },
  { "name": "Music GEB (play amiga)", "run": "?model=atm710&fdd=a:trd/Music_GEB.zip&cpm=b:play%20amiga&xt=1", "tag": "ATM" },
