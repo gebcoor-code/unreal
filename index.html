@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261210054848">
+<meta name="build" content="20261210100853">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -1757,13 +1757,17 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
       <tr><td>F5</td><td>start / stop emulation</td></tr>
       <tr><td>F6</td><td>Screenshot (PNG or SCR)</td></tr>
       <tr><td>F7</td><td>start / stop tape</td></tr>
-      <tr><td>F12</td><td>reset (BIOS menu); OSZ machine: boots OSZ again</td></tr>
+      <tr><td>F12</td><td>reset (BIOS menu); Scorpion ZS 256, GMX: ROM page 0, #7FFD and #1FFD = 0 (128 menu; GMX: the monitor tests first, then the menu); OSZ machine: boots OSZ again</td></tr>
+      <tr><td>Shift / Ctrl / Alt + F12</td><td>reset to: Shift BASIC 48, Alt+Shift BASIC 48 with 128K locked, Ctrl+Shift BASIC 128, Ctrl TR-DOS, Alt service ROM, Alt+Ctrl cache (Scorpion, GMX: Alt = the shadow service monitor) (a machine without such a ROM page takes its own reset)</td></tr>
       <tr><td>F8 / F9 / F10</td><td>Scorpion GMX (OSZ too): Ext+1 (OSZ system process) / Ext+9 (None Commander) / Ext+0 (shadow monitor); on-screen XT keyboard too</td></tr>
       <tr><td>~ (Shift + `)</td><td>hide / show menu bar and frame of emulator window (also Options / Video; XT mode: key goes to machine)</td></tr>
       <tr><td>Shift+F12</td><td>TS-Conf: reset into TS-BIOS Setup</td></tr>
       <tr><td>Shift+F12, Alt+Shift+F11</td><td>ZX Spectrum Next: Multiface button (NextZXOS: NMI menu)</td></tr>
       <tr><td>Ctrl+F11</td><td>DivMMC on: its NMI button (esxDOS: NMI menu, file browser); without it: TR-DOS magic</td></tr>
       <tr><td>Ctrl+F11</td><td>ZX Spectrum Next: DivMMC button (when NR #06 D4 is on)</td></tr>
+      <tr><td>Ctrl+F11</td><td>Scorpion ZS 256, GMX: the Magic button (NMI) of the real board: the shadow service monitor comes up while a program runs in RAM (from the ROM menu or BASIC the button waits: the monitor would lose the ROM page it returns to). Alt+Shift+F11: NMI, Alt+F11: NMI to cache</td></tr>
+      <tr><td>Alt+F12</td><td>Scorpion ZS 256, GMX: Reset and the Magic button at once: the shadow service monitor from the start (nothing to continue). F12 is the Reset button: ROM page 0, the 128 menu (GMX: loader and monitor's test first; Delete during them: Set Up)</td></tr>
+      <tr><td>Delete</td><td>Scorpion GMX: Caps Shift + 0 (ZX Delete): GMX Loader Set Up right after a reset</td></tr>
       <tr><td>Alt+F1</td><td>Options (in ATM / PC keys mode it goes to machine)</td></tr>
       <tr><td>/</td><td>max speed on / off</td></tr>
       <tr><td>Ctrl+Alt+Z</td><td>XT mode (XT keyboard) on/off; ZX Evo TS-Conf: PC keys mode (F1-F12, Esc and like go to machine: Wild Commander)</td></tr>
