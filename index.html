@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261211135715">
+<meta name="build" content="20261211142758">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -1636,6 +1636,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
           <tr><td>ZX Spectrum 128K</td><td>128K, Sinclair ROMs (128 / 48), Beta 128 (TR-DOS 5.04TM); ULA timings of 128K (228 T × 311 lines, memory contention, preset SPECTRUM_128); DivMMC, Gotek</td></tr>
           <tr><td>ZX Spectrum +2</td><td>128K, grey +2: Sinclair +2 ROMs, Beta 128 (TR-DOS 5.04TM); ULA timings of 128K (preset SPECTRUM_128); DivMMC, Gotek</td></tr>
           <tr><td>Scorpion ZS 256</td><td>256K, ROM 2.95, TR-DOS 5.03; DivMMC, Gotek</td></tr>
+          <tr><td>Scorpion ZS 256 ProfROM</td><td>256K, ProfROM 4.44su (LW / PL): Shadow Service Monitor (NMI); turbo (True clock); DivMMC, Gotek</td></tr>
           <tr><td>Scorpion ZS 256 GMX</td><td>2048K, 640x200 (own attributes, hardware scroll), turbo; flash 512K: GMX Loader 2.00 (Delete at start), Shadow Service Monitor 6.44 (NMI); SD (Z-Controller), SMUC, Dallas clock</td></tr>
           <tr><td>Profi 1024</td><td>1024K, ROM BIOS 2.2 (Micco Software), CP/M: <a href="https://zxart.ee/prod/250290" target="_blank" rel="noopener">get fdd img</a></td></tr>
           <tr><td>KAY 1024</td><td>1024K, JV Kramis 0.3</td></tr>
@@ -1718,7 +1719,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
           <tr><td>Zuma Deluxe<br>(TS-Conf)</td><td>port: andrewinsidelazarev (<a href="https://github.com/andrewinsidelazarev/Zuma-Deluxe-TS-Config" target="_blank" rel="noopener">GitHub</a>); ball sprites from Zuma-Deluxe-HD by GalaxyShad; game © PopCap Games / EA</td></tr>
           <tr><td>NedoOS</td><td>Alone Coder and NedoOS team (<a href="https://nedoos.ru" target="_blank" rel="noopener">nedoos.ru</a>)</td></tr>
           <tr><td>Scorpion ZS<br>256, GMX</td><td>Scorpion; GMX board and Shadow Service Monitor: MOA (1993–1998)</td></tr>
-          <tr><td>GMX flash<br>2022–2025</td><td>LW / PLM: GMX Loader 2.00, Shadow Service Monitor 6.44su, Navigator (<a href="https://t.me/ZS_ProfRom" target="_blank" rel="noopener">ZS ProfRom</a>)</td></tr>
+          <tr><td>ProfROM,<br>GMX flash<br>2022–2025</td><td>LW / PL(M): ProfRom_full.44.9643.zip from channel ProfROM (<a href="https://t.me/ZS_ProfRom/10596" target="_blank" rel="noopener">post</a>): ProfROM 4.44su (Scorpion ZS 256 ProfROM), GMX Loader 2.00, Shadow Service Monitor 6.44su, Navigator (<a href="https://t.me/ZS_ProfRom" target="_blank" rel="noopener">ZS ProfRom</a>)</td></tr>
           <tr><td>OSZ</td><td>izzx (<a href="https://github.com/izzx-git/OSZ" target="_blank" rel="noopener">GitHub</a>); with code of LW/PLM, S.V.Bulba, Kulich, Nihirash, ZORBA, GALSTAFF</td></tr>
           <tr><td>ZX ULAX</td><td>Lethargeek: author of ZX ULAX and of the .dux format (board, its documentation, emuL emulator, dux game pack); drbars: troubleshooting of ZX ULAX and .dux</td></tr>
           <tr><td>Troubleshooting</td><td>Spectre: overall troubleshooting and new ideas</td></tr>
@@ -2072,7 +2073,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
     <h4>Parameters</h4>
     <table class="keys">
       <tr><td>rom=</td><td>Custom ROM ZIP: machine with its ROM and settings (instead of model=), see below. With disks in link (a= b= hdd= sd=) machine waits for them and starts once they are in, as one switched on with disks inserted: a program in ROM (QC and like) sees them at its first start. A ROM set part (one ROM with its slot in the .json) gets Pentagon's 128 BASIC, 48 BASIC and TR-DOS in slots it leaves</td></tr>
-      <tr><td>model=</td><td>atm710, xbios136, atm450, evo, tsconf, sprinter, specnext, pentagon, zx48 (also 48k, spectrum48), zx128, plus2, plus2a, scorpion, gmx, profi, kay, plus3, quorum, sam, tasis, chic (TASiS / iS-DOS Chic from HDD), nedoos (NedoOS from SD card), osz (OSZ on Scorpion GMX)</td></tr>
+      <tr><td>model=</td><td>atm710, xbios136, atm450, evo, tsconf, sprinter, specnext, pentagon, zx48 (also 48k, spectrum48), zx128, plus2, plus2a, scorpion, profrom (Scorpion ZS 256 ProfROM), gmx, profi, kay, plus3, quorum, sam, tasis, chic (TASiS / iS-DOS Chic from HDD), nedoos (NedoOS from SD card), osz (OSZ on Scorpion GMX)</td></tr>
       <tr><td>ram=</td><td>pentagon: 128, 512 or 1024 (KB) for this visit; with no ram=: the one of Options / System</td></tr>
       <tr><td>speed=</td><td>clock: 2 (×3.5 MHz) or 7mhz; tsconf: 3.5, 7 or 14 (MHz) — CPU Speed of TS-BIOS (programs may set their own); sprinter: 3.5 (no turbo, for this visit) or 21 (MHz, as program sets). With speed= visitor's True clock is off for this visit</td></tr>
       <tr><td>trueclock=1 / 0</td><td>True clock on / off for this visit (not stored): machine's own clock, programs switch its turbo; speed= is not used then</td></tr>
