@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261223145737">
+<meta name="build" content="20261224160906">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link id="favicon" rel="icon" href="icon.png">
 <link id="touchicon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -2161,6 +2161,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
       <tr><td>evo=</td><td>NedoOS command (model evo, or nedoos), typed in command line of its file manager after boot: m:/nedogame/ufo2; several with | between them (nedoos= works as before)</td></tr>
       <tr><td>3d=</td><td>3D board for this visit (not kept): zx3d (ZX3D), atm3d (ATM3D: ATM Turbo, ZX Evo BaseConf only; ZX3D elsewhere), or none (no board, as if Options / Video / 3D is off); Options keeps its own</td></tr>
       <tr><td>xt=1 mute=1</td><td>XT mode on; sound off</td></tr>
+      <tr><td>mouse=1</td><td>Kempston mouse on for this visit (models whose unreal.ini has it off too; capture by mouse button of toolbar or a click on screen); mouse=0: off</td></tr>
       <tr><td>swapmouse=1</td><td>Kempston mouse buttons swapped (as Options / Input / Swap Mouse Buttons), for this visit only</td></tr>
       <tr><td>hidemenu=1</td><td>no menu bar and frame of emulator window for this visit, corner icons, MHz and FPS hidden too (a click or a tap along top or bottom of screen shows them for 2 s; ~ or the ☰ corner brings menu bar back; visitor's own setting is not changed)</td></tr>
       <tr><td>kbd=</td><td>on-screen keyboard: zx (ZX+), zx48 (ZX48), xt (short XT), xtf (full XT), joy; off = hidden (visitor's own setting is not changed)</td></tr>
@@ -2206,7 +2207,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=
       <span class="ralab" id="ral_nedo" hidden>commands</span><input id="rav_nedo" placeholder="m:/nedogame/ufo2" spellcheck="false" autocomplete="off" hidden title="Typed in command line of NedoOS file manager after it boots; several with | between them">
       <label class="chk"><input type="checkbox" id="ra_xt">xt</label><span class="ranote">XT mode on at start</span>
       <label class="chk"><input type="checkbox" id="ra_mute">mute</label><span class="ranote">sound off</span>
-      <label class="chk"><input type="checkbox" id="ra_swapmouse">swapmouse</label><span class="ranote">mouse buttons swapped</span>
+      <label class="chk" title="mouse=1: Kempston mouse on for this visit"><input type="checkbox" id="ra_mouse">mouse</label><span class="rarow"><label class="chk" title="swapmouse=1: mouse buttons swapped"><input type="checkbox" id="ra_swapmouse">swapmouse</label></span>
       <label class="chk"><input type="checkbox" id="ra_hidemenu">hidemenu</label><span class="ranote">menu bar and frame hidden (~ shows them)</span>
       <label class="chk"><input type="checkbox" id="ra_kbd">kbd</label><select id="rav_kbd" title="On-screen keyboard at start"><option value="off">— (off)</option><option value="zx">ZX+</option><option value="zx48">ZX48</option><option value="xt">XT</option><option value="xtf">XTf</option><option value="joy">Joystick</option></select>
       <label class="chk" title="3d=: the 3D board for this visit: ZX3D, ATM3D (ATM Turbo, ZX Evo only) or none (off); Options keeps its own"><input type="checkbox" id="ra_3d">3d</label><select id="rav_3d"><option value="zx3d">ZX3D</option><option value="atm3d">ATM3D</option><option value="none">none</option></select>
