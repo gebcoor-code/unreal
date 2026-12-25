@@ -2,6 +2,7 @@
  { "name": "UFO-2 EGA", "run": "?model=atm710&fdd=a:trd/ufo2ega.zip&cpm=b:ufo2doc&xt=1", "tag": "ATM" },
  { "name": "UFO-2 EGA", "run": "?model=atm710&hdd0=trd/ufo2ega-hdd.zip&cpm=c:ufo2doc&xt=1", "tag": "HDD ATM" }, 
  { "name": "Spirales EGA,VGA", "run": "?model=atm710&fdd=a:trd/newcpm.zip&cpm=b:dzfx320&xt=1", "tag": "ATM" },
+ { "name": "ATM 3D LibreQuake", "run": "?model=atm710&hdd0=trd/ATM3D_LibreQuake.zip&3d=atm3d&cpm=c:qdoc&xt=1", "tag": "HDD ATM" },  
  { "name": "ATM 3D accelerator demo", "run": "?model=atm710&fdd=a:trd/ATM3D-demo-1.0.2.zip&3d=atm3d&cpm=b:city320&xt=1", "tag": "ATM" },  
  { "name": "ATM 3D SuperTrucks", "run": "?model=atm710&fdd=a:trd/ATM3D-SuperTrucks.zip&3d=atm3d&cpm=b:trucks&xt=1", "tag": "ATM" },   
  { "name": "ATM 3D Borsch", "run": "?model=atm710&fdd=a:trd/ATM3D-SuperTrucks.zip&3d=atm3d&cpm=b:borsch&xt=1", "tag": "ATM" },    
